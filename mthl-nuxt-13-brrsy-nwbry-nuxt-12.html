@@ -1,0 +1,1364 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="معرفی چارچوب NUXT.JS از طریق مثال">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-nuxtjs-dec-2019/mthl-nuxt-13-brrsy-nwbry-nuxt-12.html">
+      
+      
+        <link rel="prev" href="mthl-nuxt-12-http-drkhwsth-r-b-stfdh-z-axios-rsl-mykhnd.html">
+      
+      
+        <link rel="next" href="mthl-nuxt-20-ntql-mthl-vuejs-22.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>16. مثال [nuxt-13]: بررسی ناوبری [nuxt-12] - معرفی چارچوب NUXT.JS از طریق مثال</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "معرفی چارچوب NUXT.JS از طریق مثال";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#16-nuxt-13-nuxt-12" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="معرفی چارچوب NUXT.JS از طریق مثال" class="md-header__button md-logo" aria-label="معرفی چارچوب NUXT.JS از طریق مثال" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            معرفی چارچوب NUXT.JS از طریق مثال
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              16. مثال [nuxt-13]: بررسی ناوبری [nuxt-12]
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="به حالت روشن بروید"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="به حالت روشن بروید" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-nuxtjs-dec-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="معرفی چارچوب NUXT.JS از طریق مثال" class="md-nav__button md-logo" aria-label="معرفی چارچوب NUXT.JS از طریق مثال" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    معرفی چارچوب NUXT.JS از طریق مثال
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-nuxtjs-dec-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmhy-br-chrchwb-nuxtjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. مقدمه‌ای بر چارچوب NUXT.JS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="my-khry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. محیط کاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ykh-brnmh-wl-nuxtjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. یک برنامهٔ اول [nuxt.js]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-01-msyryby-w-nwbry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. مثال [nuxt-01]: مسیریابی و ناوبری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-02-ft-srwr-w-khlynt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. مثال [nuxt-02]: صفحات سرور و کلاینت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-03-nuxtserverinit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. مثال [nuxt-03]: nuxtServerInit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-04-f-ykh-jlsh-khlyntsrwr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. مثال [nuxt-04]: حفظ یک جلسهٔ کلاینت/سرور
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-05-f-pydry-dhkhyrhszy-b-stfdh-z-khwkhy-jlsh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. مثال [nuxt-05]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-06-tzryq-dr-zmynh-ykh-mdyr-jlsh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. مثال [nuxt-06]: تزریق در زمینهٔ یک مدیر جلسه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-07-zmynhhy-khlynt-w-srwr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. مثال [nuxt-07]: زمینه‌های کلاینت و سرور
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-08-myny-msyryby.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. مثال [nuxt-08]: میانی مسیریابی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-09-khntrl-nwbry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. مثال [nuxt-09]: کنترل ناوبری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-10-asyncdata-w-brgdhry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. مثال [nuxt-10]: asyncData و بارگذاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-11-sfrshyszy-twyr-brgdhry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. مثال [nuxt-11]: سفارشی‌سازی تصویر بارگذاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-12-http-drkhwsth-r-b-stfdh-z-axios-rsl-mykhnd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. مثال [nuxt-12]: HTTP درخواست‌ها را با استفاده از axios ارسال می‌کند
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. مثال [nuxt-13]: بررسی ناوبری [nuxt-12]
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="mthl-nuxt-13-brrsy-nwbry-nuxt-12.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. مثال [nuxt-13]: بررسی ناوبری [nuxt-12]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#161-nuxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.1. مسیر‌یابی برای برنامه [nuxt]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#162-nuxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.2. مسیر‌یابی کلاینت [nuxt]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#163-nuxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.3. مسیر‌یابی برای سرور [nuxt]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#164-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.4. Exécution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#165-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.5. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-20-ntql-mthl-vuejs-22.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. مثال [nuxt-20]: انتقال مثال [vuejs-22]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="16-nuxt-13-nuxt-12">16. <span style="color: #365f91">مثال [<bdi dir="ltr" class="odt-ltr-term">nuxt-13</bdi>]: بررسی ناوبری [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>]</span></h1>
+<p>در این مثال، ما در حال بررسی ناوبری برای [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>] هستیم. ما این کار را برای [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>] انجام ندادیم زیرا بررسی ناوبری، پیچیدگی بیشتری به مثالی که از قبل پیچیده بود، اضافه می‌کرد.</p>
+<p><strong>هدف</strong>: ما می‌خواهیم اطمینان حاصل کنیم که کاربر فقط بتواند اقدامات مجاز را انجام دهد:</p>
+<ul>
+  <li>اگر جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> شروع نشده باشد، تنها <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [/] مجاز هستند؛
+  </li>
+  <li>اگر جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده باشد اما کاربر احراز هویت نشده باشد، تنها جلسات <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [/<bdi dir="ltr" class="odt-ltr-term">authentification</bdi>] مجاز هستند؛
+  </li>
+  <li>اگر جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده و کاربر احراز هویت شده باشد، آنگاه فقط جلسات <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [/<bdi dir="ltr" class="odt-ltr-term">get-admindata</bdi>, /<bdi dir="ltr" class="odt-ltr-term">fin-session</bdi>] مجاز هستند؛
+  </li>
+  <li>وقتی هدف مسیریابی فعلی مجاز نباشد، هدایت به یک <bdi dir="ltr" class="odt-ltr-term">URL</bdi> مجاز انجام خواهد شد؛
+  </li>
+</ul>
+
+<p>نمونه [<bdi dir="ltr" class="odt-ltr-term">nuxt-13</bdi>] در ابتدا با کپی کردن نمونه [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>] به دست می‌آید:</p>
+<p><img src="images/100000000000016A000002088749E060.png" width="145" height="208" style="width:3.829cm;height:5.502cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016A000002088749E060.png" /></p>
+<p>تغییرات در پوشه مسیریابی [<bdi dir="ltr" class="odt-ltr-term">middleware</bdi>] انجام خواهد شد.</p>
+<h2 id="161-nuxt">16.1. <span style="color: #4f81bd">مسیر‌یابی برای برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]</span></h2>
+<p>مسیربندی برنامه در فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config</bdi>] به شرح زیر پیکربندی شده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">// روتر</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//ریشهٔ برنامهٔ URL</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    base: <span style="color:#a31515">&#x27;/nuxt-13/&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// میان‌افزار مسیریابی</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    middleware: [<span style="color:#a31515">&#x27;routing&#x27;</span>]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">},</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۶: مسیریابی برنامه توسط فایل [<bdi dir="ltr" class="odt-ltr-term">middleware/routing</bdi>] کنترل می‌شود؛
+  </li>
+</ul>
+
+<p>فایل [<bdi dir="ltr" class="odt-ltr-term">middleware/routing</bdi>] به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">/* eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ما middleware سرور و کلاینت را وارد می‌کنیم</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> serverRouting </span><span style="color:#0000ff">from</span><span style="color:#000000"> </span>&#x27;./server/routing&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> clientRouting </span><span style="color:#0000ff">from</span><span style="color:#000000"> </span>&#x27;./client/routing&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> </span>function<span style="color:#000000">(context) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// چه کسی این کد را اجرا می‌کند؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  console.log(<span style="color:#a31515">&#x27;[middleware], process.server&#x27;</span>, process.server, <span style="color:#a31515">&#x27;, process.client=&#x27;</span>, process.client)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (process.server) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//مسیریابی سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    serverRouting(context)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  } <span style="color:#0000ff">else</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// مسیر‌یابی کلاینت</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    clientRouting(context)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۱۰–۱۶: مسیریابی برای کلاینت و سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] به شیوه‌ای متفاوت انجام می‌شود. این نقطه‌ای است که آن‌ها به طور قابل توجهی با هم تفاوت دارند؛
+  </li>
+  <li>خط ۴: مسیریابی سرور توسط اسکریپت [<bdi dir="ltr" class="odt-ltr-term">middleware/server/routing</bdi>] پیاده‌سازی می‌شود؛
+  </li>
+  <li>خط ۵: مسیریابی سمت کلاینت توسط اسکریپت [<bdi dir="ltr" class="odt-ltr-term">middleware/client/routing</bdi>] پیاده‌سازی می‌شود؛
+  </li>
+</ul>
+
+<h2 id="162-nuxt">16.2. <span style="color: #4f81bd">مسیر‌یابی کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]</span></h2>
+<p>مسیر‌یابی مشتری در [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] همانند [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>] باقی می‌ماند:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">/* eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> </span>function<span style="color:#000000">(context) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// چه کسی این کد را اجرا می‌کند؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  console.log(</span>&#x27;[middleware client], process.server&#x27;<span style="color:#000000">, process.server, </span>&#x27;, process.client=&#x27;<span style="color:#000000">, process.client)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// پردازش کوکی جلسه PHP در مرورگر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//کوکی جلسه مرورگر PHP باید دقیقاً مشابه کوکی یافت‌شده در جلسه Nuxt باشد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// عمل [fin-session] یک کوکی جدید PHP دریافت می‌کند (هم سرور و هم کلاینت Nuxt)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//اگر سرور آن را دریافت کند، کلاینت باید آن را به مرورگر منتقل کند</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//برای ارتباطات خود با سرور PHP</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//این یک سناریوی مسیریابی سمت کلاینت است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//کوکی جلسه بازیابی می‌شود: PHP</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> phpSessionCookie = context.store.state.phpSessionCookie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (phpSessionCookie) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// اگر وجود داشته باشد، کوکی جلسه PHP به مرورگر اختصاص داده می‌شود</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    document.cookie = phpSessionCookie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>برای جلوگیری از دسترسی مشتری به مسیرهای غیرمجاز، ما صرفاً مسیرهای مجاز را در منوی ناوبری مشتری ارائه می‌دهیم. کامپوننت [<bdi dir="ltr" class="odt-ltr-term">components/navigation</bdi>] به شرح زیر درمی‌آید:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">&lt;!--منوی بوت‌استرپ با سه گزینه --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">&lt;</span><span style="color:#800000">b-nav</span><span style="color:#000000"> </span>vertical<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&lt;<span style="color:#800000">b-nav-item</span><span style="color:#000000"> </span><span style="color:#ff0000">v-if</span>=&quot;$store.state.jsonSessionStarted &amp;&amp; !$store.state.userAuthenticated&quot;<span style="color:#000000"> </span><span style="color:#ff0000">to</span>=&quot;/authentification&quot;<span style="color:#000000"> </span><span style="color:#ff0000">exact</span><span style="color:#000000"> </span><span style="color:#ff0000">exact-active-class</span>=&quot;active&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      Authentification</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/</span>b-nav-item<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;</span>b-nav-item</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#ff0000">v-if</span>=&quot;$store.state.jsonSessionStarted &amp;&amp; $store.state.userAuthenticated &amp;&amp; !$store.state.adminData&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#ff0000">to</span>=&quot;/get-admindata&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#ff0000">exact</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>exact-active-class<span style="color:#0000ff">=&quot;active&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      Requête AdminData</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/</span>b-nav-item<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&lt;<span style="color:#800000">b-nav-item</span><span style="color:#000000"> </span><span style="color:#ff0000">v-if</span>=&quot;$store.state.jsonSessionStarted &amp;&amp; $store.state.userAuthenticated&quot;<span style="color:#000000"> </span><span style="color:#ff0000">to</span>=&quot;/fin-session&quot;<span style="color:#000000"> </span><span style="color:#ff0000">exact</span><span style="color:#000000"> </span><span style="color:#ff0000">exact-active-class</span>=&quot;active&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      Fin session impôt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/</span>b-nav-item<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">&lt;/</span>b-nav<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>template<span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۴: گزینه [<bdi dir="ltr" class="odt-ltr-term">Authentification</bdi>] تنها در صورتی ارائه می‌شود که جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده باشد اما کاربر احراز هویت نشده باشد. اگر جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> شروع نشده باشد یا کاربر قبلاً احراز هویت شده باشد، آنگاه این گزینه ارائه نمی‌شود؛
+  </li>
+  <li>خطوط ۷–۱۱: گزینه [<bdi dir="ltr" class="odt-ltr-term">Requête AdminData</bdi>] تنها در صورتی ارائه می‌شود که جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده باشد، کاربر احراز هویت شده باشد و داده‌های [<bdi dir="ltr" class="odt-ltr-term">AdminData</bdi>] هنوز بازیابی نشده باشد. اگر هر یک از این سه شرط برقرار نباشد (جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> شروع نشده باشد، کاربر احراز هویت نشده باشد، یا داده‌های [<bdi dir="ltr" class="odt-ltr-term">AdminData</bdi>] قبلاً بازیابی شده باشد)، این گزینه ارائه نمی‌شود؛
+  </li>
+  <li>خط ۱۵: گزینه [<bdi dir="ltr" class="odt-ltr-term">Fin session impôt</bdi>] به محض اینکه جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده و کاربر احراز هویت شده باشد، ارائه می‌شود؛ در غیر این صورت، ارائه نمی‌شود؛
+  </li>
+</ul>
+
+<p><span id="nuxt13routagenuxtserver" name="nuxt13routagenuxtserver" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc1463512091980367" name="refheadingtoc1463512091980367" class="odt-bookmark-anchor"></span></p>
+<h2 id="163-nuxt">16.3. <span style="color: #4f81bd">مسیر‌یابی برای سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]</span></h2>
+<p>مسیر‌یابی سرور عموماً پیچیده‌تر از مسیر‌یابی کلاینت است زیرا کاربر می‌تواند هر <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را در نوار آدرس مرورگر خود تایپ کند. ما می‌توانیم یا اجازه دهیم این اتفاق بیفتد (در نهایت، کاربر قرار نیست این کار را انجام دهد) یا سعی کنیم آن را کنترل کنیم. در این مثال، همین کار را انجام خواهیم داد، زیرا در مورد برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>]، می‌توانیم به راحتی از آن صرف‌نظر کنیم، چرا که سرور محاسبه مالیات در برابر چنین ورودی‌های دستی <bdi dir="ltr" class="odt-ltr-term">URL</bdi> به خوبی محافظت شده و می‌داند چگونه پیام‌های خطای مناسب را ارسال کند. ما این را در [<bdi dir="ltr" class="odt-ltr-term">next-12</bdi>] دیدیم، جایی که هیچ کنترل مسیریابی وجود نداشت.</p>
+<p>روتینگ در یک سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] از نظر مسیریابی با روتینگ در یک کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] تفاوت قابل توجهی دارد:</p>
+<ul>
+  <li>وقتی یک سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] هدایت می‌شود، یک دستور هدایت را به مرورگر کلاینت ارسال می‌کند و هدف هدایت را مشخص می‌نماید. سپس مرورگر یک درخواست جدید به سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ارسال می‌کند و درخواست آن هدف را که به آن منتقل شده است، مطرح می‌نماید. این دقیقاً مانند این است که کاربر آدرس <bdi dir="ltr" class="odt-ltr-term">URL</bdi> مقصد هدایت را به صورت دستی وارد کرده باشد: کل برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] مجدداً راه‌اندازی می‌شود و با آن کل چرخه عمر آن (پلاگین‌های سرور، فروشگاه، مسیریابی سرور، صفحات) نیز آغاز می‌شود؛
+  </li>
+  <li>اما زمانی که یک کلاینت با شناسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] هدایت (<bdi dir="ltr" class="odt-ltr-term">redirect</bdi>) می‌شود، چنین اتفاقی نمی‌افتد. در این حالت صرفاً یک تغییر صفحه رخ می‌دهد، درست مانند زمانی که کاربر روی لینکی که به هدف هدایت منتهی می‌شود کلیک کرده باشد. بنابراین چرخه عمر متفاوت است (مسیر‌یابی سمت کلاینت، نمایش هدف مسیر)؛
+  </li>
+</ul>
+
+<p>به همین دلیل، ترجیح داده می‌شود که مسیریابی سمت کلاینت از مسیریابی سمت سرور جدا شود، حتی اگر این دو مجموعه کد ممکن است شبیه به هم به نظر برسند.</p>
+<p>اسکریپت مسیریابی سرور [<bdi dir="ltr" class="odt-ltr-term">middleware/server/routing</bdi>] به شرح زیر خواهد بود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">/*eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> </span>function<span style="color:#000000">(context) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// چه کسی این کد را اجرا می‌کند؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  console.log(</span>&#x27;[middleware server], process.server&#x27;<span style="color:#000000">, process.server, </span>&#x27;, process.client=&#x27;<span style="color:#000000">, process.client)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//ما برخی اطلاعات را از فروشگاه [nuxt] بازیابی می‌کنیم</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> store = context.store</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// از کجا آمده‌ایم؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> from = store.state.from || <span style="color:#a31515">&#x27;nowhere&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>در مسیریابی سمت کلاینت، تابع مسیریابی زمینه [<bdi dir="ltr" class="odt-ltr-term">context</bdi>] را به همراه ویژگی [<bdi dir="ltr" class="odt-ltr-term">context.from</bdi>] دریافت می‌کند که مسیر صفحه‌ای است که کاربر از آن آمده است. مسیری که کاربر به آن می‌رود از طریق [<bdi dir="ltr" class="odt-ltr-term">context.route</bdi>] به دست می‌آید؛
+  </li>
+  <li>در مسیریابی سمت سرور، تابع مسیریابی زمینه [<bdi dir="ltr" class="odt-ltr-term">context</bdi>] را <b>بدون </b>ویژگی [<bdi dir="ltr" class="odt-ltr-term">context.from</bdi>] دریافت می‌کند. مسیر‌یابی سرور تنها زمانی وارد عمل می‌شود که یک <bdi dir="ltr" class="odt-ltr-term">URL</bdi> به‌صورت دستی از سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] درخواست شود. ما می‌دانیم که در این حالت، کل برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ریست می‌شود. گویی از ابتدا شروع می‌کنیم و بنابراین مفهومی به نام «صفحه قبلی» وجود ندارد؛
+  </li>
+  <li>به لطف جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]، می‌دانیم که سرور می‌تواند این جلسه را بازیابی کند و بنابراین نیازی به شروع از ابتدا ندارد. بنابراین این در همین جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] – و به طور مشخص‌تر در ذخیره‌گاه این جلسه – است که ما نام آخرین صفحه‌ای را که قبل از درخواست یک <bdi dir="ltr" class="odt-ltr-term">URL</bdi> از سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] نمایش داده شده بود، ذخیره خواهیم کرد؛
+  </li>
+  <li>خطوط ۷–۹: ما نام آخرین صفحه‌ای را که توسط مرورگر مشتری نمایش داده شده است، بازیابی می‌کنیم. وقتی برنامه اجرا می‌شود، این اطلاعات در فروشگاه وجود ندارد. سپس نام [<bdi dir="ltr" class="odt-ltr-term">nowhere</bdi>] به متغیر [<bdi dir="ltr" class="odt-ltr-term">from</bdi>] اختصاص داده می‌شود؛
+  </li>
+</ul>
+
+<p>برای اینکه سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] بتواند نام آخرین صفحه‌ای را که توسط مرورگر مشتری نمایش داده شده از مخزن بازیابی کند، مشتری [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] نیز باید این اطلاعات را در مخزن قرار دهد. بنابراین، اسکریپت مسیریابی برای مشتری [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] به شرح زیر تکمیل می‌شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">/* eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> </span>function<span style="color:#000000">(context) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//چه کسی این کد را اجرا می‌کند؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  console.log(</span>&#x27;[middleware client], process.server&#x27;<span style="color:#000000">, process.server, </span>&#x27;, process.client=&#x27;<span style="color:#000000">, process.client)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// پردازش کوکی جلسه PHP در مرورگر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//کوکی جلسه مرورگر PHP باید دقیقاً مشابه کوکی یافت‌شده در جلسه Nuxt باشد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// عمل [fin-session] یک کوکی جدید PHP دریافت می‌کند (هم سرور و هم کلاینت Nuxt)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// اگر سرور آن را دریافت کند، کلاینت باید آن را به مرورگر منتقل کند</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//برای ارتباطات خود با سرور PHP</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//این یک سناریوی مسیریابی سمت کلاینت است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//کوکی جلسه بازیابی می‌شود: PHP</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> phpSessionCookie = context.store.state.phpSessionCookie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (phpSessionCookie) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// اگر وجود داشته باشد، کوکی جلسه PHP به مرورگر اختصاص داده می‌شود</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    document.cookie = phpSessionCookie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//نام صفحه‌ای که قرار است به آن برویم در جلسه ذخیره می‌شود – بدون هدایت سمت سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  context.store.commit(<span style="color:#a31515">&#x27;replace&#x27;</span>, { serverRedirection: <span style="color:#0000ff">false</span>, from: context.route.name })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//فروشگاه در جلسه ذخیره می‌شود [nuxt]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> session = context.app.$session()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  session.value.store = context.store.state</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  session.save(context)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۱۹ تا ۲۴ اضافه شده‌اند؛
+  </li>
+  <li>خط ۲۰: نام صفحه [<bdi dir="ltr" class="odt-ltr-term">context.route.name</bdi>]، که قرار است نمایش داده شود و بنابراین صفحه‌ای است که کاربر در مرحله مسیریابی بعدی از آن آمده است، در مخزن قرار می‌گیرد. علاوه بر این، خواهیم دید که در مسیریابی برای سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]، سرور باید بداند که آیا مسیریابی فعلی از یک تغییر مسیر قبلی توسط سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] نشأت گرفته است یا خیر. در اینجا اینطور نیست، بنابراین ویژگی [<bdi dir="ltr" class="odt-ltr-term">serverRedirection</bdi>] را روی [<bdi dir="ltr" class="odt-ltr-term">false</bdi>] تنظیم می‌کنیم؛
+  </li>
+  <li>خطوط ۲۲–۲۴: وضعیت فروشگاه در جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] قرار داده می‌شود (خط ۲۳)، سپس جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] در یک کوکی ذخیره می‌شود (خط ۲۴)، که به نوبه خود در مرورگر کلاینت به عنوان [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ذخیره خواهد شد؛
+  </li>
+</ul>
+
+<p>بیایید به اسکریپت مسیریابی سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] بازگردیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">/*eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> </span>function<span style="color:#000000">(context) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//چه کسی این کد را اجرا می‌کند؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  console.log(</span>&#x27;[middleware server], process.server&#x27;<span style="color:#000000">, process.server, </span>&#x27;, process.client=&#x27;<span style="color:#000000">, process.client)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//بازیابی برخی اطلاعات از فروشگاه [nuxt]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> store = context.store</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// از کجا می‌آییم؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> from = store.state.from || <span style="color:#a31515">&#x27;nowhere&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// به کجا می‌رویم؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> to = context.route.name</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// انحراف احتمالی</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">let</span> redirection = <span style="color:#a31515">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//مدیریت مسیریابی کامل شد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">let</span> done = <span style="color:#0000ff">false</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//آیا ما در حال حاضر در حال تغییر مسیر از سرور [nuxt] هستیم؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (store.state.serverRedirection) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// نیازی به اقدام نیست</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    done = <span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//آیا این بارگذاری مجدد صفحه است؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (to === from) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// کاری برای انجام دادن نیست</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    done = <span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//در حال بررسی ناوبری روی سرور [nuxt]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// بر اساس ناوبری سمت کلاینت در کامپوننت [navigation]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//مواردی که جلسه PHP هنوز شروع نشده است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (!done &amp;&amp; !store.state.jsonSessionStarted &amp;&amp; to !== <span style="color:#a31515">&#x27;index&#x27;</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//هدایت مجدد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    redirection = <span style="color:#a31515">&#x27;index&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// وظیفه انجام شد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    done = <span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// در مواردی که کاربر احراز هویت نشده است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (!done &amp;&amp; store.state.jsonSessionStarted &amp;&amp; !store.state.userAuthenticated &amp;&amp; to !== <span style="color:#a31515">&#x27;authentification&#x27;</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// هدایت مجدد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    redirection = from</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// وظیفه تکمیل شد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    done = <span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// موردی که کاربر احراز هویت شده است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (!done &amp;&amp; store.state.jsonSessionStarted &amp;&amp; store.state.userAuthenticated &amp;&amp; to !== <span style="color:#a31515">&#x27;get-admindata&#x27;</span> &amp;&amp; to !== <span style="color:#a31515">&#x27;fin-session&#x27;</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// در همان صفحه باقی بمانید</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    redirection = from</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// وظیفه انجام شد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    done = <span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// موردی که در آن [adminData] به‌دست آمده است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (!done &amp;&amp; store.state.jsonSessionStarted &amp;&amp; store.state.userAuthenticated &amp;&amp; store.state.adminData &amp;&amp; to !== <span style="color:#a31515">&#x27;fin-session&#x27;</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//کاربر همچنان در همان صفحه باقی می‌ماند</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    redirection = from</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//کار تکمیل شد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    done = <span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// تمام بررسی‌ها انجام شده است ---------------------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// ارسال مجدد؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (redirection) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// redirect در فروشگاه ثبت شده است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    store.commit(<span style="color:#a31515">&#x27;replace&#x27;</span>, { serverRedirection: <span style="color:#0000ff">true</span> })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  } <span style="color:#0000ff">else</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// بدون هدایت</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    store.commit(<span style="color:#a31515">&#x27;replace&#x27;</span>, { serverRedirection: <span style="color:#0000ff">false</span>, from: to })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//ذخیره فروشگاه در جلسه [nuxt]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> session = context.app.$session()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  session.value.store = store.state</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  session.save(context)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//هر مسیریابی لازم انجام می‌شود</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (redirection) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    context.redirect({ name: redirection })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۶–۹: مقدار [<bdi dir="ltr" class="odt-ltr-term">from</bdi>] از فروشگاه روی سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] بازیابی می‌شود؛
+  </li>
+  <li>خط ۱۱: هدف مسیریابی فعلی ثبت می‌شود؛
+  </li>
+  <li>خط ۱۳: مسیریابی ممکن است منجر به هدایت مرورگر مشتری شود. [<bdi dir="ltr" class="odt-ltr-term">redirection</bdi>] هدف این هدایت خواهد بود؛
+  </li>
+  <li>خط ۱۵: انتقال از [<bdi dir="ltr" class="odt-ltr-term">done</bdi>] به [<bdi dir="ltr" class="odt-ltr-term">true</bdi>] نشان می‌دهد که مسیریابی کامل شده است؛
+  </li>
+  <li>خطوط 17–21: ابتدا بررسی می‌کنیم که آیا مسیریابی فعلی ناشی از یک درخواست هدایت ارسال‌شده به مرورگر مشتری است. این اطلاعات در خصوصیت [<bdi dir="ltr" class="odt-ltr-term">serverRedirection</bdi>] فروشگاه ذخیره می‌شود. اگر این خصوصیت روی <bdi dir="ltr" class="odt-ltr-term">true</bdi> تنظیم شده باشد، به این معنی است که سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] در طول درخواست قبلی به سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]، یک هدایت به مرورگر مشتری ارسال کرده است. در این حالت، به مسیریابی نیازی نیست. در طول درخواست قبلی، روتر روی سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] تصمیم گرفته بود که مرورگر کلاینت باید به یک صفحه دیگر هدایت شود. این تصمیم نیازی به لغو شدن توسط یک تصمیم مسیریابی جدید ندارد؛
+  </li>
+  <li>خطوط ۲۳–۲۷: بررسی می‌کنیم که آیا مسیریابی فعلی، بارگذاری مجدد صفحه است یا خیر. اگر چنین باشد، اجازه می‌دهیم ادامه یابد؛
+  </li>
+  <li>از خط ۲۹ به بعد، از قواعد به‌کاررفته در کامپوننت [<bdi dir="ltr" class="odt-ltr-term">navigation</bdi>] از کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] استفاده می‌شود (به پاراگراف قبلی مراجعه کنید)؛
+  </li>
+  <li>خطوط ۳۲–۳۸: این مورد را زمانی مدیریت می‌کند که جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز نشده باشد و مقصد مسیریابی صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] نباشد. در این حالت، مرورگر کلاینت به صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] هدایت می‌شود؛
+  </li>
+  <li>خطوط ۴۰–۴۶: این مورد زمانی را مدیریت می‌کند که جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده باشد، کاربر احراز هویت نشده باشد و هدف مسیریابی فعلی صفحه [<bdi dir="ltr" class="odt-ltr-term">authentification</bdi>] نباشد. در این حالت، مسیریابی رد می‌شود و سیستم در وضعیت قبلی خود باقی می‌ماند؛
+  </li>
+  <li>خطوط ۴۸–۵۴: ما موردی را مدیریت می‌کنیم که جلسه <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> آغاز شده، کاربر احراز هویت شده و هدف مسیریابی فعلی نه صفحه [<bdi dir="ltr" class="odt-ltr-term">get-admindata</bdi>] و نه صفحه [<bdi dir="ltr" class="odt-ltr-term">fin-session</bdi>] است، که در این صورت تنها مقاصد ممکن هستند. در این حالت، مسیریابی درخواست‌شده رد می‌شود و کنترل به نقطه قبلی بازمی‌گردد؛
+  </li>
+  <li>خطوط 56–62: ما موردی را که [<bdi dir="ltr" class="odt-ltr-term">adminData</bdi>] به دست آمده است، مدیریت می‌کنیم. در این حالت، تنها یک مقصد ممکن برای مسیریابی وجود دارد: صفحه [<bdi dir="ltr" class="odt-ltr-term">fin-session</bdi>]. اگر این صفحه درخواست‌شده نبود، مسیریابی رد می‌شود و کنترل به نقطه قبلی بازمی‌گردد؛
+  </li>
+  <li>خطوط 64–72: اگر یک تغییر مسیر رخ داده باشد، این موضوع در مخزن سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] به عنوان [<bdi dir="ltr" class="odt-ltr-term">serverRedirection: true</bdi>] ثبت می‌شود. توجه داشته باشید که هیچ مقداری به ویژگی [<bdi dir="ltr" class="odt-ltr-term">from</bdi>] در مخزن اختصاص داده نمی‌شود. دلیل این امر آن است که یک هدایت (<bdi dir="ltr" class="odt-ltr-term">redirection</bdi>) از مرورگر کلاینت انجام خواهد شد و ما دیده‌ایم که در این حالت، هیچ مسیریابی (<bdi dir="ltr" class="odt-ltr-term">routing</bdi>) وجود ندارد (خطوط 17–20) و ویژگی [<bdi dir="ltr" class="odt-ltr-term">from</bdi>] فروشگاه مورد استفاده قرار نمی‌گیرد؛
+  </li>
+  <li>خطوط ۶۶–۶۹: اگر مسیریابی وجود نداشته باشد، این مورد نیز در فروشگاه سرور به عنوان [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]: [<bdi dir="ltr" class="odt-ltr-term">serverRedirection: false</bdi>] ثبت می‌شود. علاوه بر این، مسیریابی فعلی صفحه [to] را نمایش می‌دهد که برای درخواست بعدی (از سمت کلاینت یا سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]) به صفحه قبلی تبدیل خواهد شد. به همین دلیل است که ما [<bdi dir="ltr" class="odt-ltr-term">from: to</bdi>] را می‌نویسیم؛
+  </li>
+  <li>خطوط ۷۳–۷۶: مقدار <bdi dir="ltr" class="odt-ltr-term">store</bdi> در جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ذخیره می‌شود که خود در یک کوکی ذخیره می‌گردد؛
+  </li>
+  <li>خطوط ۷۷–۸۰: اگر [<bdi dir="ltr" class="odt-ltr-term">redirection</bdi>] خالی نباشد، به مرورگر دستور داده می‌شود که هدایت (<bdi dir="ltr" class="odt-ltr-term">redirect</bdi>) کند. در غیر این صورت (که در اینجا نشان داده نشده است)، چرخهٔ عمر سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ادامه خواهد یافت: صفحه [to] توسط سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] پردازش شده و با کوکی جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] به مرورگر کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ارسال می‌شود؛
+  </li>
+</ul>
+
+<p>مسیر‌یابی انتخاب‌شده در اینجا برای سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] دلخواهی است. می‌توانستیم یکی دیگر را انتخاب کنیم یا، همانطور که گفته شد، اصلاً از مسیر‌یابی استفاده نکنیم. مسیر‌یابی انتخاب‌شده در بالا این مزیت را دارد که همیشه برنامه را در وضعیت پایداری نگه می‌دارد، صرف‌نظر از اینکه کاربر کدام صفحه <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را درخواست می‌کند.</p>
+<p>یک جنبه می‌تواند بهبود یابد زمانی که صفحه‌ای که در نهایت بارگذاری می‌شود، صفحهٔ اصلی باشد. دو سناریو وجود دارد:</p>
+<ul>
+  <li>کاربر بارگذاری مجدد صفحه را (to===<bdi dir="ltr" class="odt-ltr-term">from</bdi>) فعال کرده است؛
+  </li>
+  <li>بازنویسی‌ها به صفحهٔ اصلی وجود دارد (بازنویسی===از)؛
+  </li>
+</ul>
+
+<p>در هر دو حالت، صفحه اصلی دوباره با فراخوانی غیرهمزمان خود به سرور محاسبه مالیات اجرا خواهد شد. بیایید یک مثال بزنیم. اگر کاربر پس از احراز هویت، صفحه را دوباره بارگذاری کند (<bdi dir="ltr" class="odt-ltr-term">F5</bdi>). در این حالت، در نمودار مسیریابی بالا، داریم: [to]=[<bdi dir="ltr" class="odt-ltr-term">from</bdi>]=[<bdi dir="ltr" class="odt-ltr-term">authentification</bdi>]. هیچ مسیریابی (<bdi dir="ltr" class="odt-ltr-term">redirection</bdi>) وجود ندارد. صفحه [to=<bdi dir="ltr" class="odt-ltr-term">authentification</bdi>] توسط سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] اجرا خواهد شد. اگر هیچ اقدامی انجام نشود، تابع [<bdi dir="ltr" class="odt-ltr-term">asyncData</bdi>] دوباره اجرا می‌شود. این امر غیرضروری است زیرا احراز هویت قبلاً انجام شده است.</p>
+<p>ما می‌توانیم با ایجاد یک تغییر جزئی در صفحه [<bdi dir="ltr" class="odt-ltr-term">authentification</bdi>] این را بهبود بخشیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌های غیرهم‌زمان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">async</span> asyncData(context) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// لاگ</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    console.log(</span>&#x27;[authentification asyncData started]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ما اگر صفحه قبلاً درخواست شده باشد، عملیات را دوباره انجام نمی‌دهیم</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.server &amp;&amp; context.store.state.userAuthenticated) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      console.log(</span>&#x27;[authentification asyncData canceled]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">return</span> { result: <span style="color:#a31515">&#x27;[succès]&#x27;</span> }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     // کلاینت [nuxt]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.client) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// شروع انتظار</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      context.app.$eventBus().$emit(<span style="color:#a31515">&#x27;loading&#x27;</span>, <span style="color:#0000ff">true</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// بدون خطا</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      context.app.$eventBus().$emit(<span style="color:#a31515">&#x27;errorLoading&#x27;</span>, <span style="color:#0000ff">false</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// احراز هویت با سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۶–۹: اگر صفحه توسط سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] اجرا شود و فروشگاه نشان دهد که احراز هویت قبلاً انجام شده است، آنگاه نتیجه مورد نظر مستقیماً بازگردانده می‌شود (خط ۸)؛
+  </li>
+</ul>
+
+<p>ما همین کار را برای همه صفحات انجام می‌دهیم:</p>
+<p><strong>صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌های ناهمزمان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">async</span> asyncData(context) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// لاگ</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    console.log(</span>&#x27;[index asyncData started]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ما کارها را دو بار انجام نمی‌دهیم اگر صفحه قبلاً درخواست شده باشد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.server &amp;&amp; context.store.state.jsonSessionStarted) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      console.log(</span>&#x27;[index asyncData canceled]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">return</span> { result: <span style="color:#a31515">&#x27;[succès]&#x27;</span> }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+</code></pre></div>
+
+<p><strong>صفحه [<bdi dir="ltr" class="odt-ltr-term">get-admindata</bdi>]</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌های ناهمزمان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">async</span> asyncData(context) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// لاگ</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    console.log(</span>&#x27;[get-admindata asyncData started]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ما کارها را دوبار انجام نمی‌دهیم اگر صفحه قبلاً درخواست شده باشد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.server &amp;&amp; context.store.state.adminData) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      console.log(</span>&#x27;[get-admindata asyncData canceled]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">return</span> { result: context.store.state.adminData }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// کلاینت</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.client) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// شروع انتظار</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      context.app.$eventBus().$emit(<span style="color:#a31515">&#x27;loading&#x27;</span>, <span style="color:#0000ff">true</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// بدون خطا</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      context.app.$eventBus().$emit(<span style="color:#a31515">&#x27;errorLoading&#x27;</span>, <span style="color:#0000ff">false</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ...  </span></span>
+</code></pre></div>
+
+<p><strong>صفحه [<bdi dir="ltr" class="odt-ltr-term">fin-session</bdi>]</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">// داده‌های ناهمزمان</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">async</span> asyncData(context) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// لاگ</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    console.log(</span>&#x27;[fin-session asyncData started]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ما کارها را دو بار انجام نمی‌دهیم اگر صفحه قبلاً درخواست شده باشد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.server &amp;&amp; context.store.state.jsonSessionStarted &amp;&amp; !context.store.state.userAuthenticated) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      console.log(</span>&#x27;[fin-session asyncData canceled]&#x27;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#0000ff">return</span><span style="color:#000000"> { result: </span>&quot;[succès]. La session jSON reste initialisée mais vous n&#x27;êtes plus authentifié(e).&quot;<span style="color:#000000"> }</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// مورد مشتری [nuxt]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> (process.client) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// شروع انتظار</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      context.app.$eventBus().$emit(<span style="color:#a31515">&#x27;loading&#x27;</span>, <span style="color:#0000ff">true</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// بدون خطا</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      context.app.$eventBus().$emit(<span style="color:#a31515">&#x27;errorLoading&#x27;</span>, <span style="color:#0000ff">false</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   </span></span>
+</code></pre></div>
+
+<h2 id="164-execution">16.4. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">Exécution</bdi></span></h2>
+<p>برای اجرای این مثال، باید قبل از اجرا اطمینان حاصل کنید که کوکی جلسه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] و کوکی <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> را از مرورگری که کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] را اجرا می‌کند، حذف کنید تا کار را از ابتدا و با محیطی پاک آغاز کنید. در زیر مثالی با استفاده از مرورگر کروم آمده است:</p>
+<p><img src="images/1000000000000380000001D2F02C8ECA.png" width="358" height="186" style="width:9.479cm;height:4.932cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000380000001D2F02C8ECA.png" /></p>
+<h2 id="165-conclusion">16.5. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">Conclusion</bdi></span></h2>
+<p>روتینگ برای سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] پیچیده است زیرا لازم است تمام مقادیر <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را که کاربر ممکن است به صورت دستی وارد کند، پیش‌بینی کرد. این یک مثال کلاسیک است. یک برنامه کاربردی مانند [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] برای استفاده به این روش طراحی نشده است. هنگامی که صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] توسط روتر روی سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ارائه شد، درخواست‌های بعدی به سرور می‌توانستند به یک صفحه خطا هدایت شوند.</p>
+<p>در مورد خاص مثال ما [<bdi dir="ltr" class="odt-ltr-term">nuxt-13</bdi>]، مسیریابی برای سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] غیرضروری بود. رفتار پیش‌فرض (در عمل عدم مسیریابی) در مثال [<bdi dir="ltr" class="odt-ltr-term">nuxt-12</bdi>] کاملاً به درستی کار می‌کرد.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش دوره, نوشته شده توسط <strong>سرگئه تاه</strong>, تحت شرایط مجوز Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</em> در دسترس عموم قرار گرفته است.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1994 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="معرفی چارچوب NUXT.JS از طریق مثال">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-nuxtjs-dec-2019/ykh-brnmh-wl-nuxtjs.html">
+      
+      
+        <link rel="prev" href="my-khry.html">
+      
+      
+        <link rel="next" href="mthl-nuxt-01-msyryby-w-nwbry.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. یک برنامهٔ اول [nuxt.js] - معرفی چارچوب NUXT.JS از طریق مثال</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "معرفی چارچوب NUXT.JS از طریق مثال";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-nuxtjs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="معرفی چارچوب NUXT.JS از طریق مثال" class="md-header__button md-logo" aria-label="معرفی چارچوب NUXT.JS از طریق مثال" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            معرفی چارچوب NUXT.JS از طریق مثال
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. یک برنامهٔ اول [nuxt.js]
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="به حالت روشن بروید"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="به حالت روشن بروید" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-nuxtjs-dec-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="معرفی چارچوب NUXT.JS از طریق مثال" class="md-nav__button md-logo" aria-label="معرفی چارچوب NUXT.JS از طریق مثال" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    معرفی چارچوب NUXT.JS از طریق مثال
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-nuxtjs-dec-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmhy-br-chrchwb-nuxtjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. مقدمه‌ای بر چارچوب NUXT.JS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="my-khry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. محیط کاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. یک برنامهٔ اول [nuxt.js]
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ykh-brnmh-wl-nuxtjs.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. یک برنامهٔ اول [nuxt.js]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. ایجاد برنامه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-nuxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. توضیح ساختار دایرکتوری یک برنامه [nuxt]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-nuxtconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. فایل پیکربندی [nuxt.config]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. پوشه [layouts]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. پوشه [pages]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-logo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. کامپوننت [Logo]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-devtools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. مشاهده DevTools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. ویرایش صفحهٔ اصلی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9. انتقال کد منبع برنامه به یک پوشهٔ جداگانه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-nuxt-00" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10. استقرار برنامه [nuxt-00]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11. راه‌اندازی یک سرور امن
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.12. پایان مثال اول
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-01-msyryby-w-nwbry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. مثال [nuxt-01]: مسیریابی و ناوبری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-02-ft-srwr-w-khlynt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. مثال [nuxt-02]: صفحات سرور و کلاینت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-03-nuxtserverinit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. مثال [nuxt-03]: nuxtServerInit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-04-f-ykh-jlsh-khlyntsrwr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. مثال [nuxt-04]: حفظ یک جلسهٔ کلاینت/سرور
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-05-f-pydry-dhkhyrhszy-b-stfdh-z-khwkhy-jlsh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. مثال [nuxt-05]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-06-tzryq-dr-zmynh-ykh-mdyr-jlsh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. مثال [nuxt-06]: تزریق در زمینهٔ یک مدیر جلسه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-07-zmynhhy-khlynt-w-srwr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. مثال [nuxt-07]: زمینه‌های کلاینت و سرور
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-08-myny-msyryby.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. مثال [nuxt-08]: میانی مسیریابی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-09-khntrl-nwbry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. مثال [nuxt-09]: کنترل ناوبری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-10-asyncdata-w-brgdhry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. مثال [nuxt-10]: asyncData و بارگذاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-11-sfrshyszy-twyr-brgdhry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. مثال [nuxt-11]: سفارشی‌سازی تصویر بارگذاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-12-http-drkhwsth-r-b-stfdh-z-axios-rsl-mykhnd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. مثال [nuxt-12]: HTTP درخواست‌ها را با استفاده از axios ارسال می‌کند
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-13-brrsy-nwbry-nuxt-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. مثال [nuxt-13]: بررسی ناوبری [nuxt-12]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-20-ntql-mthl-vuejs-22.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. مثال [nuxt-20]: انتقال مثال [vuejs-22]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="3-nuxtjs">3. <span style="color: #365f91">یک برنامهٔ اول [<bdi dir="ltr" class="odt-ltr-term">nuxt.js</bdi>]</span></h1>
+<h2 id="31">3.1. <span style="color: #4f81bd">ایجاد برنامه</span></h2>
+<p>برای کار توسعه [<bdi dir="ltr" class="odt-ltr-term">nuxt.js</bdi>]، به استفاده از <bdi dir="ltr" class="odt-ltr-term">VS Code</bdi> ادامه خواهیم داد. ما یک پوشه خالی [dvp] ایجاد کرده‌ایم که در آن مثال‌هایمان را قرار خواهیم داد. سپس این پوشه را باز می‌کنیم:</p>
+<p><img src="images/10000000000005D80000015ECBE6E729.png" width="598" height="140" style="width:15.829cm;height:3.701cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005D80000015ECBE6E729.png" /></p>
+<p>ما فضای کاری را با نام [<bdi dir="ltr" class="odt-ltr-term">intro-nuxtjs</bdi>] [3-5] ذخیره می‌کنیم:</p>
+<p><img src="images/100000000000074600000218B877227F.png" width="652" height="188" style="width:17.24cm;height:4.962cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000074600000218B877227F.png" /></p>
+<p>یک ترمینال به نام [6-7] را باز می‌کنیم:</p>
+<p><img src="images/100000000000078F0000010C926D1C08.png" width="677" height="94" style="width:17.919cm;height:2.482cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000078F0000010C926D1C08.png" /></p>
+<p>تا کنون از مدیر بسته‌های جاوااسکریپت [npm] استفاده کرده‌ایم. برای تنوع، اکنون از مدیر [<bdi dir="ltr" class="odt-ltr-term">yarn</bdi>] استفاده خواهیم کرد. این مدیر، مانند [npm]، به همراه نسخه‌های اخیر [<bdi dir="ltr" class="odt-ltr-term">node.js</bdi>] نصب می‌شود. برای ایجاد یک برنامهٔ اولیهٔ [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]، از دستور [<bdi dir="ltr" class="odt-ltr-term">yarn create nuxt-app</bdi> &lt;<bdi dir="ltr" class="odt-ltr-term">dossier</bdi>&gt;] [1] استفاده می‌کنیم. دستورالعمل تعدادی جزئیات دربارهٔ پروژه‌ای که باید تولید شود را درخواست می‌کند و پس از ارائهٔ آن‌ها، آن را تولید خواهد کرد:</p>
+<p><img src="images/10000000000006E1000003B79F28C53F.png" width="616" height="333" style="width:16.311cm;height:8.811cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006E1000003B79F28C53F.png" /></p>
+<p>در [2]، یک درخت کامل فایل ایجاد شده است. فایل [<bdi dir="ltr" class="odt-ltr-term">package.json</bdi>] فهرستی از کتابخانه‌های جاوااسکریپت دانلود شده به پوشه [<bdi dir="ltr" class="odt-ltr-term">node-modules</bdi>] [4] را فهرست می‌کند:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#2e75b6">&quot;name&quot;</span><span style="color:#000000">: </span>&quot;nuxt-intro&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;version&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;1.0.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;description&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;nuxt-intro&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#2e75b6">&quot;author&quot;</span><span style="color:#000000">: </span>&quot;serge-tahe&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;private&quot;<span style="color:#000000">: </span><span style="color:#0000ff">true</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;scripts&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#2e75b6">&quot;dev&quot;</span>: <span style="color:#a31515">&quot;nuxt&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;build&quot;</span><span style="color:#000000">: </span>&quot;nuxt build&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;start&quot;</span><span style="color:#000000">: </span>&quot;nuxt start&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;generate&quot;</span><span style="color:#000000">: </span>&quot;nuxt generate&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;lint&quot;</span><span style="color:#000000">: </span>&quot;eslint --ext .js,.vue --ignore-path .gitignore .&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;dependencies&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;nuxt&quot;</span><span style="color:#000000">: </span>&quot;^2.0.0&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;bootstrap-vue&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^2.0.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;bootstrap&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^4.1.3&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;@nuxtjs/axios&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^5.3.6&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;devDependencies&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;@nuxtjs/eslint-config&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^1.0.1&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;@nuxtjs/eslint-module&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^1.0.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;babel-eslint&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^10.0.1&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^6.1.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint-plugin-nuxt&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;&gt;=0.4.2&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint-config-prettier&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^4.1.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint-plugin-prettier&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^3.0.1&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;prettier&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^1.16.4&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>این فایل، پاسخ‌های مربوط به دستور [<bdi dir="ltr" class="odt-ltr-term">create nuxt-app</bdi>] را که برای تعریف پروژه ایجادشده (نوامبر ۲۰۱۹) استفاده شده است، منعکس می‌کند. ممکن است خواننده فایل [<bdi dir="ltr" class="odt-ltr-term">package.json</bdi>] متفاوتی داشته باشد:</p>
+<ul>
+  <li>ممکن است پاسخ‌های متفاوتی به سؤالات داده باشند؛
+  </li>
+  <li>دستور [<bdi dir="ltr" class="odt-ltr-term">create nuxt-app</bdi>] از زمان نگارش این سند تغییر کرده است: وابستگی‌ها و نسخه‌ها تغییر کرده‌اند؛
+  </li>
+</ul>
+
+<p>خط ۸ اسکریپت، دستوری است که برنامه را اجرا می‌کند:</p>
+<p><img src="images/10000000000006DC0000035D8EBDBB38.png" width="615" height="301" style="width:16.26cm;height:7.969cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006DC0000035D8EBDBB38.png" /></p>
+<ul>
+  <li>در [4]، می‌توانیم ببینیم که برنامه در <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [<bdi dir="ltr" class="odt-ltr-term">localhost:3000</bdi>] در دسترس است؛
+  </li>
+  <li>در [5-6]، می‌توانیم ببینیم که برنامه یک سرور ([6]) و یک کلاینت (برای آن سرور) ([5]) ایجاد می‌کند؛
+  </li>
+</ul>
+
+<p>بیایید در یک مرورگر <bdi dir="ltr" class="odt-ltr-term">URL</bdi> [<bdi dir="ltr" class="odt-ltr-term">http://localhost:3000/</bdi>] را درخواست کنیم:</p>
+<p><img src="images/10000000000004A6000005A60E05D66D.png" width="238" height="289" style="width:6.301cm;height:7.652cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004A6000005A60E05D66D.png" /></p>
+<h2 id="32-nuxt">3.2. <span style="color: #4f81bd">توضیح ساختار دایرکتوری یک برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]</span></h2>
+<p>بیایید دوباره ساختار دایرکتوری برنامه‌ای را که ایجاد کردیم بررسی کنیم:</p>
+<p><img src="images/1000000000000595000004527634DC81.png" width="500" height="387" style="width:13.229cm;height:10.239cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000595000004527634DC81.png" /></p>
+<p>هدف از پوشه‌ها به شرح زیر است:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b><bdi dir="ltr" class="odt-ltr-term">assets</bdi></b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">منابع کامپایل‌نشدهٔ برنامه (تصاویر و غیره)؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>ثابت</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">فایل‌های موجود در این پوشه در ریشهٔ برنامه در دسترس خواهند بود. این پوشه برای فایل‌هایی است که باید در ریشهٔ برنامه قرار گیرند، مانند فایل [<bdi dir="ltr" class="odt-ltr-term">robots.txt</bdi>] که برای موتورهای جستجو در نظر گرفته شده است؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>کامپوننت‌ها</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">کامپوننت‌های [vue] برنامه که در فایل‌های [<bdi dir="ltr" class="odt-ltr-term">layouts</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>] استفاده می‌شوند؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>قالب‌بندی‌ها</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">کامپوننت‌های [vue] برنامه که برای قالب‌بندی فایل‌های [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>] استفاده می‌شوند؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>صفحات</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">اجزای [vue] که توسط مسیرهای مختلف در برنامه نمایش داده می‌شوند. این‌ها را می‌توان نماهای برنامه نامید. صفحات در [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] نقش ویژه‌ای دارند: مسیرها به‌صورت پویا از ساختار دایرکتوری موجود در پوشه [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>] ایجاد می‌شوند؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>میان‌افزار</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">اسکریپت‌هایی که هر زمان یک مسیر تغییر می‌کند، اجرا می‌شوند. آنها امکان کنترل این مسیرها را فراهم می‌کنند؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>پلاگین‌ها</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">نام نسبتاً گمراه‌کننده‌ای دارد. این پوشه ممکن است حاوی پلاگین‌ها و همچنین اسکریپت‌های استاندارد باشد. اسکریپت‌های موجود در این پوشه هنگام راه‌اندازی برنامه اجرا می‌شوند؛</div></td></tr><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0"><b>انبار</b></div></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><div style="margin:0 0 0.5em 0">اگر حاوی اسکریپتی با نام [<bdi dir="ltr" class="odt-ltr-term">index.js</bdi>] باشد، در این صورت این یک نمونه از <bdi dir="ltr" class="odt-ltr-term">store</bdi> برای [<bdi dir="ltr" class="odt-ltr-term">Vuex</bdi>] را تعریف می‌کند؛</div></td></tr></table>
+
+<p>اگر یک پوشه خالی باشد، می‌توان آن را از ساختار دایرکتوری حذف کرد. در مثال بالا، پوشه‌های [<bdi dir="ltr" class="odt-ltr-term">assets, static, middleware, plugins, store</bdi>] و [2] را می‌توان حذف کرد.</p>
+<h2 id="33-nuxtconfig">3.3. <span style="color: #4f81bd">فایل پیکربندی [<bdi dir="ltr" class="odt-ltr-term">nuxt.config</bdi>]</span></h2>
+<p>اجرای برنامه توسط فایل زیر کنترل می‌شود: [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>]:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  mode: </span>&#x27;universal&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Headers of the page</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  head: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    title: process.env.npm_package_name || <span style="color:#a31515">&#x27;&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    meta: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      { charset: <span style="color:#a31515">&#x27;utf-8&#x27;</span> },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      { name: </span>&#x27;viewport&#x27;<span style="color:#000000">, content: </span>&#x27;width=device-width, initial-scale=1&#x27;<span style="color:#000000"> },</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        hid: <span style="color:#a31515">&#x27;description&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        name: <span style="color:#a31515">&#x27;description&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        content: process.env.npm_package_description || <span style="color:#a31515">&#x27;&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    link: [{ rel: <span style="color:#a31515">&#x27;icon&#x27;</span>, type: <span style="color:#a31515">&#x27;image/x-icon&#x27;</span>, href: <span style="color:#a31515">&#x27;/favicon.ico&#x27;</span> }]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Customize the progress-bar color</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  loading: { color: &#x27;#fff&#x27; },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Global CSS</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  css: [],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Plugins to load before mounting the App</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  plugins: [],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js dev-modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  buildModules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// مستندات: https://github.com/nuxt-community/eslint-module</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/eslint-module&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  modules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://bootstrap-vue.js.org</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;bootstrap-vue/nuxt&#x27;,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://axios.nuxtjs.org/usage</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/axios&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Axios module configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** See https://axios.nuxtjs.org/options</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  axios: {},</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Build configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  build: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     ** You can extend webpack config here</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    extend(config, ctx) {}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۲: نوع برنامه تولید شده:
+    <ul>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">universal</bdi>]: برنامهٔ کلاینت/سرور. هنگامی که برنامه برای اولین بار بارگذاری می‌شود و هر بار که صفحه در مرورگر تازه می‌شود، سرور برای تحویل صفحه فراخوانی می‌شود؛
+      </li>
+      <li>[sap]: برنامه‌ای از نوع [<bdi dir="ltr" class="odt-ltr-term">Single Page Application</bdi>]: سرور در ابتدا کل برنامه را تحویل می‌دهد. پس از آن، کلاینت به طور مستقل عمل می‌کند، حتی زمانی که یک صفحه در مرورگر تازه می‌شود؛
+      </li>
+    </ul>
+  </li>
+  <li>خطوط ۶–۱۸: هدر &lt;<bdi dir="ltr" class="odt-ltr-term">head</bdi>&gt; <bdi dir="ltr" class="odt-ltr-term">HTML</bdi> را برای صفحات مختلف برنامه تعریف می‌کنند:
+    <ul>
+      <li>خط ۷: تگ &lt;<bdi dir="ltr" class="odt-ltr-term">title</bdi>&gt; برای عنوان صفحه؛
+      </li>
+      <li>خطوط ۸–۱۶: تگ‌های &lt;<bdi dir="ltr" class="odt-ltr-term">meta</bdi>&gt;؛
+      </li>
+      <li>خط ۱۷: تگ‌های &lt;<bdi dir="ltr" class="odt-ltr-term">link</bdi>&gt;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>در برنامه تولید شده، تگ &lt;<bdi dir="ltr" class="odt-ltr-term">head</bdi>&gt; به شرح زیر است (کد منبع صفحه نمایش داده شده در مرورگر):</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;<span style="color:#800080">title</span>&gt;nuxt-intro&lt;<span style="color:#800080">/title</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;<span style="color:#800080">meta</span><span style="font-style:italic;color:#008080"> </span>data-n-head=<span style="color:#000080">&quot;ssr&quot;</span><span style="font-style:italic;color:#008080"> </span>charset=<span style="color:#000080">&quot;utf-8&quot;</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">meta</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-n-head=</span>&quot;ssr&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">name=</span>&quot;viewport&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">content=</span>&quot;width=device-width, initial-scale=1&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">meta</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-n-head=</span>&quot;ssr&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-hid=</span>&quot;description&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">name=</span>&quot;description&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">content=</span>&quot;nuxt-intro&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-n-head=</span>&quot;ssr&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;icon&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">type=</span>&quot;image/x-icon&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/favicon.ico&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/runtime.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/commons.app.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/vendors.app.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/app.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+</code></pre></div>
+
+<p>اکنون، بیایید فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config</bdi>] را به شرح زیر اصلاح کنیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">head: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    title: </span>&#x27;Introduction à [nuxt.js]&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    meta: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      { charset: <span style="color:#a31515">&#x27;utf-8&#x27;</span> },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      { name: </span>&#x27;viewport&#x27;<span style="color:#000000">, content: </span>&#x27;width=device-width, initial-scale=1&#x27;<span style="color:#000000"> },</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        hid: <span style="color:#a31515">&#x27;description&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        name: <span style="color:#a31515">&#x27;description&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        content: </span>&#x27;ssr routing loading asyncdata middleware plugins store&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    link: [{ rel: <span style="color:#a31515">&#x27;icon&#x27;</span>, type: <span style="color:#a31515">&#x27;image/x-icon&#x27;</span>, href: <span style="color:#a31515">&#x27;/favicon.ico&#x27;</span> }]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">},</span></span>
+</code></pre></div>
+
+<p>وقتی برنامه را دوباره اجرا می‌کنیم، تگ &lt;<bdi dir="ltr" class="odt-ltr-term">head</bdi>&gt; به شکل زیر درمی‌آید (کد منبع صفحه‌ای که در مرورگر نمایش داده می‌شود):</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content">  &lt;<span style="color:#800080">head</span><span style="font-style:italic;color:#008080"> </span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;<span style="color:#800080">title</span>&gt;Introduction à [nuxt.js]&lt;<span style="color:#800080">/title</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;<span style="color:#800080">meta</span><span style="font-style:italic;color:#008080"> </span>data-n-head=<span style="color:#000080">&quot;ssr&quot;</span><span style="font-style:italic;color:#008080"> </span>charset=<span style="color:#000080">&quot;utf-8&quot;</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    &lt;</span><span style="color:#800080">meta</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-n-head=</span>&quot;ssr&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">name=</span>&quot;viewport&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">content=</span>&quot;width=device-width, initial-scale=1&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    &lt;</span><span style="color:#800080">meta</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-n-head=</span>&quot;ssr&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-hid=</span>&quot;description&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">name=</span>&quot;description&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">content=</span>&quot;ssr routing loading asyncdata middleware plugins store&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    &lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">data-n-head=</span>&quot;ssr&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;icon&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">type=</span>&quot;image/x-icon&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/favicon.ico&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    &lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/runtime.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    &lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/commons.app.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    &lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/vendors.app.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">&lt;</span><span style="color:#800080">link</span><span style="font-style:italic;color:#008080"> </span><span style="color:#000000">rel=</span>&quot;preload&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">href=</span>&quot;/_nuxt/app.js&quot;<span style="font-style:italic;color:#008080"> </span><span style="color:#000000">as=</span>&quot;script&quot;<span style="color:#000000">&gt;</span></span></span>
+</code></pre></div>
+
+<p>بیایید به فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config</bdi>] بازگردیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  mode: </span>&#x27;universal&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Headers of the page</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  head: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Customize the progress-bar color</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  loading: { color: &#x27;#fff&#x27; },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Global CSS</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  css: [],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Plugins to load before mounting the App</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  plugins: [],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js dev-modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  buildModules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// مستندات: https://github.com/nuxt-community/eslint-module</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/eslint-module&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  modules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://bootstrap-vue.js.org</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;bootstrap-vue/nuxt&#x27;,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://axios.nuxtjs.org/usage</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/axios&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Axios module configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** See https://axios.nuxtjs.org/options</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  axios: {},</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Build configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  build: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     ** You can extend webpack config here</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    extend(config, ctx) {}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۱۲: بین هر مسیر در [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] کلاینت، یک نوار بارگذاری ظاهر می‌شود اگر تغییر مسیر کمی زمان ببرد. خاصیت [<bdi dir="ltr" class="odt-ltr-term">loading</bdi>] به شما امکان می‌دهد این نوار بارگذاری را پیکربندی کنید؛ در اینجا، رنگ نوار؛
+  </li>
+  <li>خط ۱۶: فایل‌های سراسری [css]. این فایل‌ها به‌طور خودکار در تمام صفحات برنامه گنجانده می‌شوند؛
+  </li>
+  <li>خطوط ۲۴–۲۷: ماژول‌های جاوااسکریپت مورد نیاز برای ساخت برنامه؛
+  </li>
+  <li>خطوط ۳۱–۳۶: ماژول‌های جاوااسکریپتی که توسط برنامه استفاده می‌شوند؛
+  </li>
+  <li>خط ۴۱: پیکربندی کتابخانه [<bdi dir="ltr" class="odt-ltr-term">axios</bdi>] هنگامی که کاربر آن را برای مکالمات <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi> با سرورهای شخص ثالث انتخاب کرده است؛
+  </li>
+  <li>خطوط ۴۵–۵۰: تنظیمات ساخت پروژه؛
+  </li>
+</ul>
+
+<p>می‌توان کلیدهای بیشتری به فایل پیکربندی اضافه کرد. به‌ویژه، می‌توانید پورت سرویس (به‌طور پیش‌فرض 3000) و ریشه پروژه (به‌طور پیش‌فرض پوشه ریشه پروژه) را پیکربندی کنید. این کاری است که اکنون با افزودن کلیدهای زیر انجام خواهیم داد:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">// پوشهٔ کد منبع</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  srcDir: <span style="color:#a31515">&#x27;.&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// URL ریشه صفحات برنامه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    base: </span>&#x27;/nuxt-intro/&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  server: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// پورت سرویس – پیش‌فرض 3000</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    port: 81,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// آدرس‌های شبکه شنودشده – پیش‌فرض: localhost=127.0.0.1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    host: <span style="color:#a31515">&#x27;0.0.0.0&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۲: محل یافتن کد منبع پروژه. این فایل در همین پوشهٔ جاری قرار دارد، یعنی در همان سطح فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>]. این مقدار پیش‌فرض است؛
+  </li>
+  <li>خطوط ۸–۱۳: پیکربندی سرور (به یاد داشته باشید که یک برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] از نوع [<bdi dir="ltr" class="odt-ltr-term">universal</bdi>] هم روی سرور و هم روی مرورگر کلاینتی که به آن سرور دسترسی دارد نصب شده است);
+  </li>
+  <li>خط ۱۰: صفحات برنامه روی پورت ۸۱ سرور ارائه می‌شوند؛
+  </li>
+  <li>خط ۱۲: به طور پیش‌فرض، [<bdi dir="ltr" class="odt-ltr-term">localhost</bdi>] (آدرس شبکه 127.0.0.1). یک ماشین ممکن است چندین آدرس شبکه داشته باشد اگر به چندین شبکه تعلق داشته باشد. آدرس 0.0.0.0 نشان می‌دهد که وب‌سرور در تمام آدرس‌های شبکه ماشین در حال گوش دادن است؛
+  </li>
+  <li>خطوط ۳–۶: راه‌انداز را برای برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] پیکربندی کنید؛
+  </li>
+  <li>خط ۵: صفحات برنامه در <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [<bdi dir="ltr" class="odt-ltr-term">http://localhost:81/nuxt-intro/</bdi>] در دسترس خواهند بود؛
+  </li>
+</ul>
+
+<p>بیایید این خطوط را به فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] اضافه کنیم و سپس پروژه را اجرا کنیم (اسکریپت <bdi dir="ltr" class="odt-ltr-term">npm dev</bdi>). نتیجه به شرح زیر است:</p>
+<p><img src="images/10000000000005A50000059B101843D0.png" width="189" height="189" style="width:5.001cm;height:5.001cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005A50000059B101843D0.png" /></p>
+<ul>
+  <li>در [1]، آدرس ماشین در یک شبکه عمومی؛
+  </li>
+  <li>در [2]، پورت سرویس؛
+  </li>
+  <li>[3]، ریشهٔ برنامه؛
+  </li>
+</ul>
+
+<h2 id="34-layouts">3.4. <span style="color: #4f81bd">پوشه [<bdi dir="ltr" class="odt-ltr-term">layouts</bdi>]</span></h2>
+<p><img src="images/100000000000019A00000209E43B4A81.png" width="144" height="182" style="width:3.799cm;height:4.821cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019A00000209E43B4A81.png" /></p>
+<p>پوشه [<bdi dir="ltr" class="odt-ltr-term">layouts</bdi>] برای کامپوننت‌های چیدمان در نظر گرفته شده است. به طور پیش‌فرض، از کامپوننت با نام [<bdi dir="ltr" class="odt-ltr-term">default.vue</bdi>] استفاده می‌شود. در این پروژه، به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#0000ff">&lt;</span>div<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;</span><span style="color:#800000">nuxt</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;/<span style="color:#800000">div</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>style<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">html<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">font-family</span><span style="color:#000000">: </span>&#x27;Source Sans Pro&#x27;<span style="color:#000000">, </span>-apple-system<span style="color:#000000">, </span>BlinkMacSystemFont<span style="color:#000000">, </span>&#x27;Segoe UI&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>Roboto<span style="color:#000000">, </span>&#x27;Helvetica Neue&#x27;<span style="color:#000000">, </span>Arial<span style="color:#000000">, </span>sans-serif<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>font-size<span style="color:#000000">: </span><span style="color:#0000ff">16px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>word-spacing<span style="color:#000000">: </span><span style="color:#0000ff">1px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>-ms-text-size-adjust<span style="color:#000000">: </span><span style="color:#0000ff">100%</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>-webkit-text-size-adjust<span style="color:#000000">: </span><span style="color:#0000ff">100%</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>-moz-osx-font-smoothing<span style="color:#000000">: </span><span style="color:#0000ff">grayscale</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>-webkit-font-smoothing<span style="color:#000000">: </span><span style="color:#0000ff">antialiased</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>box-sizing<span style="color:#000000">: </span><span style="color:#0000ff">border-box</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">*<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">*:before<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">*:after<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>box-sizing<span style="color:#000000">: </span><span style="color:#0000ff">border-box</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>margin<span style="color:#000000">: </span><span style="color:#0000ff">0</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.button--green<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">display</span><span style="color:#000000">: </span>inline-block<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>border-radius<span style="color:#000000">: </span><span style="color:#0000ff">4px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  border: 1px solid #3b8070;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  color: #3b8070;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>text-decoration<span style="color:#000000">: </span><span style="color:#0000ff">none</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">padding</span><span style="color:#000000">: </span>10px<span style="color:#000000"> </span>30px<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.button--green:hover<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  color: #fff;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  background-color: #3b8070;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.button--grey<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">display</span><span style="color:#000000">: </span>inline-block<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>border-radius<span style="color:#000000">: </span><span style="color:#0000ff">4px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  border: 1px solid #35495e;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  color: #35495e;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>text-decoration<span style="color:#000000">: </span><span style="color:#0000ff">none</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">padding</span><span style="color:#000000">: </span>10px<span style="color:#000000"> </span>30px<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>margin-left<span style="color:#000000">: </span><span style="color:#0000ff">15px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.button--grey:hover<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  color: #fff;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  background-color: #35495e;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>style<span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p><strong>توضیحات</strong></p>
+<ul>
+  <li>خطوط ۱–۵: کامپوننت [<bdi dir="ltr" class="odt-ltr-term">template</bdi>]؛
+  </li>
+  <li>خط ۳: تگ &lt;<b><bdi dir="ltr" class="odt-ltr-term">nuxt</bdi> </b>/&gt; صفحهٔ جاری را در مسیریابی مشخص می‌کند؛
+  </li>
+  <li>خطوط ۷–۵۵: استایلی که توسط کامپوننت چیدمان جاسازی شده است. از آنجایی که این شامل صفحه مسیریابی فعلی است، این سبک برای تمام صفحات مسیریابی‌شده در برنامه اعمال می‌شود؛
+  </li>
+</ul>
+
+<p>می‌توانیم ببینیم که هدف اصلی صفحه [<bdi dir="ltr" class="odt-ltr-term">default.vue</bdi>] در اینجا اعمال یک استایل بر صفحات مسیریابی‌شده است.</p>
+<h2 id="35-pages">3.5. <span style="color: #4f81bd">پوشه [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>]</span></h2>
+<p><img src="images/10000000000001AE000002497EC1638B.png" width="150" height="205" style="width:3.979cm;height:5.412cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001AE000002497EC1638B.png" /></p>
+<p>پوشه [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>] حاوی ویوهای مسیریابی‌شده است—یعنی ویوهایی که کاربر می‌بیند. صفحه [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] صفحه اصلی برنامه است. برای [<bdi dir="ltr" class="odt-ltr-term">nuxt.js</bdi>]، هیچ فایل مسیریابی وجود ندارد. مسیرها بر اساس ساختار پوشه [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>] تعیین می‌شوند. در اینجا، وجود فایلی به نام [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] به طور خودکار یک مسیر به نام [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] ایجاد می‌کند، و مسیر [/<bdi dir="ltr" class="odt-ltr-term">index</bdi>] به [/] کاهش می‌یابد، زیرا این صفحه اصلی است. بدین ترتیب، مسیر زیر ایجاد می‌شود:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>        { name : ‘index’, path : ‘/’}
+</code></pre></div>
+<p>فایل [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;container&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;</span><span style="color:#800000">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;</span><span style="color:#800000">logo</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&lt;<span style="color:#800000">h1</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;title&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nuxt-intro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#800000">h1</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&lt;<span style="color:#800000">h2</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;subtitle&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nuxt-intro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#800000">h2</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;links&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span>&lt;<span style="color:#800000">a</span><span style="color:#000000"> </span><span style="color:#ff0000">href</span>=&quot;https://nuxtjs.org/&quot;<span style="color:#000000"> </span><span style="color:#ff0000">target</span>=&quot;_blank&quot;<span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;button--green&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          Documentation</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;/</span><span style="color:#800000">a</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;</span><span style="color:#800000">a</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">          </span><span style="color:#ff0000">href</span>=&quot;https://github.com/nuxt/nuxt.js&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#ff0000">target</span><span style="color:#0000ff">=&quot;_blank&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">          </span><span style="color:#ff0000">class</span>=&quot;button--grey&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          GitHub</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;/</span><span style="color:#800000">a</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#800000">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;/</span><span style="color:#800000">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;/<span style="color:#800000">div</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>script<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> Logo </span><span style="color:#0000ff">from</span><span style="color:#000000"> </span>&#x27;~/components/Logo.vue&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  components: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Logo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>script<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>style<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.container<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">margin</span>: <span style="color:#0000ff">0</span> <span style="color:#0000ff">auto</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>min-height<span style="color:#000000">: </span><span style="color:#0000ff">100vh</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>display<span style="color:#000000">: </span><span style="color:#0000ff">flex</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>justify-content<span style="color:#000000">: </span><span style="color:#0000ff">center</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>align-items<span style="color:#000000">: </span><span style="color:#0000ff">center</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>text-align<span style="color:#000000">: </span><span style="color:#0000ff">center</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.title<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">font-family</span><span style="color:#000000">: </span>&#x27;Quicksand&#x27;<span style="color:#000000">, </span>&#x27;Source Sans Pro&#x27;<span style="color:#000000">, </span>-apple-system<span style="color:#000000">, </span>BlinkMacSystemFont<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, sans-serif;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>display<span style="color:#000000">: </span><span style="color:#0000ff">block</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>font-weight<span style="color:#000000">: </span><span style="color:#0000ff">300</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>font-size<span style="color:#000000">: </span><span style="color:#0000ff">100px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  color: #35495e;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>letter-spacing<span style="color:#000000">: </span><span style="color:#0000ff">1px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.subtitle<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>font-weight<span style="color:#000000">: </span><span style="color:#0000ff">300</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>font-size<span style="color:#000000">: </span><span style="color:#0000ff">42px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">color</span><span style="color:#000000">: </span>#526488<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>word-spacing<span style="color:#000000">: </span><span style="color:#0000ff">5px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>padding-bottom<span style="color:#000000">: </span><span style="color:#0000ff">15px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.links<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>padding-top<span style="color:#000000">: </span><span style="color:#0000ff">15px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>style<span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p>خطوط ۱–۲۵ از فایل [<bdi dir="ltr" class="odt-ltr-term">template</bdi>] نمای زیر را نمایش می‌دهند:</p>
+<p><img src="images/1000000000000349000003C28C65C94A.png" width="189" height="217" style="width:5.009cm;height:5.733cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000349000003C28C65C94A.png" /></p>
+<p>تصویر [1] توسط خط ۴ از [<bdi dir="ltr" class="odt-ltr-term">template</bdi>] تولید می‌شود. بنابراین می‌توانیم ببینیم که صفحه از کامپوننتی به نام [<bdi dir="ltr" class="odt-ltr-term">logo</bdi>] استفاده می‌کند. این کامپوننت در خطوط ۲۷ تا ۳۵ اسکریپت صفحه تعریف شده است. در خط ۲۸، نشانه [~] به ریشه پروژه اشاره دارد.</p>
+<h2 id="36-logo">3.6. <span style="color: #4f81bd">کامپوننت [<bdi dir="ltr" class="odt-ltr-term">Logo</bdi>]</span></h2>
+<p><img src="images/10000000000001750000023EAC91A888.png" width="130" height="201" style="width:3.45cm;height:5.309cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001750000023EAC91A888.png" /></p>
+<p>کامپوننت [<bdi dir="ltr" class="odt-ltr-term">Logo.vue</bdi>] به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;VueToNuxtLogo&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;Triangle Triangle--two&quot;<span style="color:#000000"> </span>/&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;Triangle Triangle--one&quot;<span style="color:#000000"> </span>/&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;Triangle Triangle--three&quot;<span style="color:#000000"> </span>/&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;Triangle Triangle--four&quot;<span style="color:#000000"> </span>/&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;/<span style="color:#800000">div</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>style<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.VueToNuxtLogo<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">display</span><span style="color:#000000">: </span>inline-block<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">animation</span><span style="color:#000000">: </span>turn<span style="color:#000000"> </span>2s<span style="color:#000000"> </span>linear<span style="color:#000000"> </span>forwards<span style="color:#000000"> </span>1s<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">transform</span><span style="color:#000000">: </span>rotateX(180deg)<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>position<span style="color:#000000">: </span><span style="color:#0000ff">relative</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>overflow<span style="color:#000000">: </span><span style="color:#0000ff">hidden</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>height<span style="color:#000000">: </span><span style="color:#0000ff">180px</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">width</span>: <span style="color:#0000ff">245px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.Triangle<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>position<span style="color:#000000">: </span><span style="color:#0000ff">absolute</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">top</span>: <span style="color:#0000ff">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">left</span>: <span style="color:#0000ff">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">width</span>: <span style="color:#0000ff">0</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>height<span style="color:#000000">: </span><span style="color:#0000ff">0</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.Triangle--one<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-left</span><span style="color:#000000">: </span>105px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-right</span><span style="color:#000000">: </span>105px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  border-bottom: 180px solid #41b883;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.Triangle--two<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">top</span>: <span style="color:#0000ff">30px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">left</span>: <span style="color:#0000ff">35px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">animation</span><span style="color:#000000">: </span>goright<span style="color:#000000"> </span>0.5s<span style="color:#000000"> </span>linear<span style="color:#000000"> </span>forwards<span style="color:#000000"> </span>3.5s<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-left</span><span style="color:#000000">: </span>87.5px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-right</span><span style="color:#000000">: </span>87.5px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  border-bottom: 150px solid #3b8070;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.Triangle--three<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">top</span>: <span style="color:#0000ff">60px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">left</span>: <span style="color:#0000ff">35px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">animation</span><span style="color:#000000">: </span>goright<span style="color:#000000"> </span>0.5s<span style="color:#000000"> </span>linear<span style="color:#000000"> </span>forwards<span style="color:#000000"> </span>3.5s<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-left</span><span style="color:#000000">: </span>70px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-right</span><span style="color:#000000">: </span>70px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  border-bottom: 120px solid #35495e;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.Triangle--four<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">top</span>: <span style="color:#0000ff">120px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#ff0000">left</span>: <span style="color:#0000ff">70px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">animation</span><span style="color:#000000">: </span>godown<span style="color:#000000"> </span>0.5s<span style="color:#000000"> </span>linear<span style="color:#000000"> </span>forwards<span style="color:#000000"> </span>3s<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-left</span><span style="color:#000000">: </span>35px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#ff0000">border-right</span><span style="color:#000000">: </span>35px<span style="color:#000000"> </span>solid<span style="color:#000000"> </span>transparent<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  border-bottom: 60px solid #fff;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@keyframes<span style="color:#000000"> </span>turn<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#800000">100%</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#ff0000">transform</span><span style="color:#000000">: </span>rotateX(0deg)<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@keyframes<span style="color:#000000"> </span>godown<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#800000">100%</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#ff0000">top</span>: <span style="color:#0000ff">180px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@keyframes<span style="color:#000000"> </span>goright<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#800000">100%</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#ff0000">left</span>: <span style="color:#0000ff">70px</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>style<span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p>این کامپوننت اساساً شامل استایل‌ها و انیمیشن‌ها برای ایجاد یک تصویر متحرک است.</p>
+<h2 id="37-devtools">3.7. <span style="color: #4f81bd">مشاهده <bdi dir="ltr" class="odt-ltr-term">DevTools</bdi></span></h2>
+<p>[<bdi dir="ltr" class="odt-ltr-term">Vue DevTools</bdi>] افزونهٔ مرورگری است که به شما امکان می‌دهد اشیاء [<bdi dir="ltr" class="odt-ltr-term">nuxt.js</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">vue.js</bdi>] را در مرورگر بررسی کنید. ما قبلاً از آن در فصل مربوط به [<bdi dir="ltr" class="odt-ltr-term">vue.js</bdi>] استفاده کرده‌ایم. بیایید بررسی کنیم که این ابزار هنگام نمایش صفحهٔ اصلی برنامهٔ ما چه چیزی را پیدا می‌کند:</p>
+<p><img src="images/10000000000008ED0000028BFAABC330.png" width="572" height="163" style="width:15.122cm;height:4.309cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000008ED0000028BFAABC330.png" /></p>
+<ul>
+  <li>در [1]، کامپوننت [<bdi dir="ltr" class="odt-ltr-term">PagesIndex</bdi>] به صفحه [<bdi dir="ltr" class="odt-ltr-term">pages/index.vue</bdi>] اشاره می‌کند؛
+  </li>
+  <li>می‌توانیم در [2] ببینیم که این کامپوننت دارای یک خاصیت [$<bdi dir="ltr" class="odt-ltr-term">route</bdi>] است، که همان رووتی است که به صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] منتهی شده است؛
+  </li>
+</ul>
+
+<p>به‌عنوان یک تمرین ساده، بیایید این مسیر را در کنسول نمایش دهیم.</p>
+<h2 id="38">3.8. <span style="color: #4f81bd">ویرایش صفحهٔ اصلی</span></h2>
+<p>ما قصد داریم فایل [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] را ویرایش کنیم. در نصب پروژه خود، دو وابستگی را نصب کرده‌ایم:</p>
+<ul>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>]: که سینتکس فایل‌های جاوااسکریپت و کامپوننت‌های <bdi dir="ltr" class="odt-ltr-term">Vue</bdi> را اعتبارسنجی می‌کند. اگر افزونه [<bdi dir="ltr" class="odt-ltr-term">ESLint</bdi>] برای <bdi dir="ltr" class="odt-ltr-term">VSCode</bdi> نصب شده باشد، این سینتکس هنگام تایپ بررسی می‌شود و خطاها بلافاصله گزارش می‌شوند؛
+  </li>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">prettier</bdi>]: که کد جاوااسکریپت را به یک قالب استاندارد قالب‌بندی می‌کند؛
+  </li>
+</ul>
+
+<p>این وابستگی‌ها در فایل [<bdi dir="ltr" class="odt-ltr-term">package.json</bdi>] فهرست شده‌اند:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&quot;devDependencies&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;@nuxtjs/eslint-config&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^1.0.1&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;@nuxtjs/eslint-module&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^1.0.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;babel-eslint&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^10.0.1&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^6.1.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint-config-prettier&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^4.1.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint-plugin-nuxt&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;&gt;=0.4.2&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;eslint-plugin-prettier&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^3.0.1&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;prettier&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^1.16.4&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>من متوجه شدم (نوامبر ۲۰۱۹) که با نصب انجام شده با استفاده از دستور [<bdi dir="ltr" class="odt-ltr-term">yarn create nuxt-app</bdi>]، ابزارهای [<bdi dir="ltr" class="odt-ltr-term">eslint, prettier</bdi>] هنگام تایپ متن کار نمی‌کنند. خطاها فقط در زمان کامپایل گزارش می‌شوند. پس از کمی تحقیق، یک پیکربندی که کار می‌کند پیدا کردم:</p>
+<p><img src="images/10000000000001480000020C516BA5E5.png" width="115" height="183" style="width:3.039cm;height:4.851cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001480000020C516BA5E5.png" /></p>
+<p>یک پوشه به نام [.<bdi dir="ltr" class="odt-ltr-term">vscode</bdi>] را در ریشه پروژه نصب کنید که حاوی فایل زیر باشد: [<bdi dir="ltr" class="odt-ltr-term">settings.json</bdi>]:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;eslint.validate&quot;<span style="color:#000000">: [</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&quot;language&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;vue&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&quot;autoFix&quot;<span style="color:#000000">: </span><span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#2e75b6">&quot;language&quot;</span><span style="color:#000000">: </span>&quot;javascript&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&quot;autoFix&quot;<span style="color:#000000">: </span><span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;eslint.autoFixOnSave&quot;<span style="color:#000000">: </span><span style="color:#0000ff">true</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;editor.formatOnSave&quot;<span style="color:#000000">: </span><span style="color:#0000ff">false</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۲–۱۱: مشخص می‌کند که وقتی [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>] فایل‌های .vue و .js را اعتبارسنجی می‌کند، باید هر خطایی را که می‌تواند اصلاح کند؛
+  </li>
+  <li>خط ۱۲: هنگامی که یک فایل ذخیره می‌شود، [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>] باید هر خطایی را که قادر به اصلاح آن است، تصحیح کند؛
+  </li>
+  <li>خط ۱۳: قالب‌بندی پیش‌فرض انجام‌شده توسط <bdi dir="ltr" class="odt-ltr-term">VSCode</bdi> هنگام ذخیره را غیرفعال می‌کند. [<bdi dir="ltr" class="odt-ltr-term">prettier</bdi>] به‌جای آن این کار را انجام خواهد داد؛
+  </li>
+</ul>
+
+<p>با این پیکربندی:</p>
+<ul>
+  <li>خطاهای نحوی یا قالب‌بندی به محض وارد کردن متن علامت‌گذاری می‌شوند؛
+  </li>
+  <li>خطاهای قالب‌بندی هنگام ذخیرهٔ فایل به‌طور خودکار اصلاح می‌شوند؛
+  </li>
+</ul>
+
+<p>کتابخانه [<bdi dir="ltr" class="odt-ltr-term">prettier</bdi>] توسط فایل [.<bdi dir="ltr" class="odt-ltr-term">prettierrc</bdi>] پیکربندی می‌شود:</p>
+<p><img src="images/10000000000001C7000003416DC63586.png" width="159" height="292" style="width:4.219cm;height:7.721cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C7000003416DC63586.png" /></p>
+<p>به‌طور پیش‌فرض، این فایل است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;semi&quot;<span style="color:#000000">: </span><span style="color:#0000ff">false</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;arrowParens&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;always&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;singleQuote&quot;<span style="color:#000000">: </span><span style="color:#0000ff">true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۱: هیچ «؛» در انتهای دستورات وجود ندارد؛
+  </li>
+  <li>خط ۲: اگر تابع &#x27;<bdi dir="ltr" class="odt-ltr-term">arrow</bdi>&#x27; یک پارامتر داشته باشد، در پرانتز قرار می‌گیرد؛
+  </li>
+  <li>خط ۳: رشته‌ها در گیومهٔ تکی قرار می‌گیرند (نه گیومهٔ دوبل)؛
+  </li>
+</ul>
+
+<p>ما دو قاعده زیر را اضافه می‌کنیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;semi&quot;<span style="color:#000000">: </span><span style="color:#0000ff">false</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;arrowParens&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;always&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;singleQuote&quot;<span style="color:#000000">: </span><span style="color:#0000ff">true</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;printWidth&quot;<span style="color:#000000">: 120,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;endOfLine&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;auto&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۵: یک خط کد می‌تواند تا ۱۲۰ کاراکتر طول داشته باشد؛
+  </li>
+  <li>خط ۶: نشانگر پایان خط می‌تواند <bdi dir="ltr" class="odt-ltr-term">CRLF</bdi> (ویندوز) یا <bdi dir="ltr" class="odt-ltr-term">LF</bdi> (یونیکس) باشد؛
+  </li>
+</ul>
+
+<p>در نهایت، فایل [<bdi dir="ltr" class="odt-ltr-term">package.json</bdi>] به شرح زیر اصلاح می‌شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&quot;scripts&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#2e75b6">&quot;dev&quot;</span>: <span style="color:#a31515">&quot;nuxt&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;build&quot;</span><span style="color:#000000">: </span>&quot;nuxt build&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;start&quot;</span><span style="color:#000000">: </span>&quot;nuxt start&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;generate&quot;</span><span style="color:#000000">: </span>&quot;nuxt generate&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;lint&quot;</span><span style="color:#000000">: </span>&quot;eslint --ext .js,.vue --ignore-path .gitignore .&quot;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;lintfix&quot;</span><span style="color:#000000">: </span>&quot;eslint --fix --ext .js,.vue --ignore-path .gitignore .&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">},</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۷: ما دستور [<bdi dir="ltr" class="odt-ltr-term">lintfix</bdi>] را اضافه می‌کنیم که با دستور [<bdi dir="ltr" class="odt-ltr-term">lint</bdi>] در خط ۶ یکسان است، با این تفاوت که شامل پارامتر [--fix] نیز می‌باشد. دستور [<bdi dir="ltr" class="odt-ltr-term">lint</bdi>] نحوی و قالب همه فایل‌های پروژه را بررسی می‌کند و هرگونه خطا را گزارش می‌دهد. دستور [<bdi dir="ltr" class="odt-ltr-term">lintfix</bdi>] نیز همین کار را انجام می‌دهد، با این تفاوت که هرگونه مشکل قالب‌بندی که قابل اصلاح باشد، به‌طور خودکار برطرف خواهد شد. [<bdi dir="ltr" class="odt-ltr-term">lintfix</bdi>] دستوری است که در صورت شکست کامپایل به‌دلیل مشکلات قالب‌بندی فایل باید استفاده شود؛
+  </li>
+</ul>
+
+<p>پس از انجام این کار، فایل [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] را به شرح زیر اصلاح می‌کنیم:</p>
+<p><img src="images/10000000000002FF000001933857350F.png" width="268" height="141" style="width:7.1cm;height:3.731cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002FF000001933857350F.png" /></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>script<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">/* eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> Logo </span><span style="color:#0000ff">from</span><span style="color:#000000"> </span>&#x27;~/components/Logo.vue&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  components: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Logo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// چرخهٔ عمر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  created() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    console.log(<span style="color:#a31515">&#x27;created, route=&#x27;</span>, <span style="color:#0000ff">this</span>.$route)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>script<span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۱۰–۱۲: تابع [<bdi dir="ltr" class="odt-ltr-term">created</bdi>] را اضافه کنید که پس از ایجاد کامپوننت، به طور خودکار اجرا می‌شود؛
+  </li>
+  <li>خط ۱۱: نمایش مسیر فعلی؛
+  </li>
+  <li>خط ۲: یک نظر برای [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>]. بدون این نظر، [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>] خطای خط ۱۱ را گزارش می‌کند: این تابع دستورالعمل‌های [<bdi dir="ltr" class="odt-ltr-term">console</bdi>] را در توابع چرخه عمر نمی‌پذیرد. [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>] قابل پیکربندی است. ما پیکربندی پیش‌فرض آن را حفظ می‌کنیم و از نظراتی مانند نظر در خط ۲ برای غیرفعال کردن یک قاعده خاص در [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>] استفاده خواهیم کرد. ما از دو نوع نظر استفاده خواهیم کرد:
+  </li>
+</ul>
+
+<ol>
+    <ul>
+      <li><span style="color: #158466">/* غیرفعال کردن قاعده [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>] */</span>: یک قاعده را برای کل فایل غیرفعال می‌کند؛
+      </li>
+      <li><span style="color: #158466">// <bdi dir="ltr" class="odt-ltr-term">disable rule</bdi> [<bdi dir="ltr" class="odt-ltr-term">eslint</bdi>]</span>: یک قاعده را برای خط بعدی غیرفعال می‌کند؛
+      </li>
+    </ul>
+</ol>
+
+<p>همزمان با تایپ کردن، خطاها علامت‌گذاری می‌شوند و تابع [<bdi dir="ltr" class="odt-ltr-term">Quick Fix</bdi>] در دسترس است:</p>
+<p><img src="images/100000000000068F000001A429F4A303.png" width="588" height="147" style="width:15.55cm;height:3.889cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000068F000001A429F4A303.png" /></p>
+<p>پروژه را اجرا کنید:</p>
+<p><img src="images/1000000000000676000003F9C4FB723F.png" width="496" height="305" style="width:13.13cm;height:8.072cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000676000003F9C4FB723F.png" /></p>
+<ul>
+  <li>در [1]، برگه [<bdi dir="ltr" class="odt-ltr-term">Vue</bdi>] ابزارهای توسعه‌دهنده مرورگر (<bdi dir="ltr" class="odt-ltr-term">F12</bdi>);
+  </li>
+  <li>در [2] و [3]، نمایش مسیر؛
+  </li>
+</ul>
+
+<p>چرا به جای یک نما، دو نما؟</p>
+<p>یک برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] از دو مؤلفه تشکیل شده است: یک سرور و یک کلاینت:</p>
+<ol>
+  <li>سرور صفحات برنامه را هنگام راه‌اندازی برنامه و سپس هر بار که یک صفحه در مرورگر تازه می‌شود (<bdi dir="ltr" class="odt-ltr-term">F5</bdi>) یا کاربر دستی یک <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را برای برنامه وارد می‌کند، فراهم می‌کند؛
+  </li>
+  <li>هر صفحه که توسط مرورگر ارائه می‌شود، شامل صفحه درخواستی و همچنین کد جاوااسکریپت کل برنامه است که سپس در مرورگر اجرا می‌شود. این بخش کلاینت است. تا زمانی که صفحه در مرورگر رفرش نشود، برنامه مانند یک برنامه استاندارد <bdi dir="ltr" class="odt-ltr-term">Vue</bdi> در حالت [sap] (برنامه تک‌صفحه‌ای) عمل می‌کند. به محض اینکه کاربر به صورت دستی رفرش صفحه را فعال کند، صفحه از سرور درخواست می‌شود و فرآیند به فاز ۱ قبلی بازمی‌گردد.
+  </li>
+</ol>
+
+<p>آنچه مهم است درک این نکته است که <strong>صفحات</strong> موجود در پوشه [<bdi dir="ltr" class="odt-ltr-term">pages</bdi>] <strong>یکسان</strong> هستند، چه توسط سرور ارائه شوند و چه توسط کلاینت. به همین دلیل، توسعه‌دهندگان [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] این نوع صفحات را صفحات <strong>ایزومورفیک</strong> می‌نامند. همان صفحات [.vue] می‌توانند هم توسط کلاینت و هم توسط سرور تفسیر شوند. بیایید مثال صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] را در نظر بگیریم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;container&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;</span><span style="color:#800000">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;</span><span style="color:#800000">logo</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&lt;<span style="color:#800000">h1</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;title&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nuxt-intro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#800000">h1</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&lt;<span style="color:#800000">h2</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;subtitle&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nuxt-intro</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#800000">h2</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span>&lt;<span style="color:#800000">div</span><span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;links&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span>&lt;<span style="color:#800000">a</span><span style="color:#000000"> </span><span style="color:#ff0000">href</span>=&quot;https://nuxtjs.org/&quot;<span style="color:#000000"> </span><span style="color:#ff0000">target</span>=&quot;_blank&quot;<span style="color:#000000"> </span><span style="color:#ff0000">class</span>=&quot;button--green&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          Documentation</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;/</span><span style="color:#800000">a</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;</span><span style="color:#800000">a</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">          </span><span style="color:#ff0000">href</span>=&quot;https://github.com/nuxt/nuxt.js&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#ff0000">target</span><span style="color:#0000ff">=&quot;_blank&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">          </span><span style="color:#ff0000">class</span>=&quot;button--grey&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          GitHub</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;/</span><span style="color:#800000">a</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#800000">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;/</span><span style="color:#800000">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&lt;/<span style="color:#800000">div</span>&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>template<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span>script<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">/* eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> Logo </span><span style="color:#0000ff">from</span><span style="color:#000000"> </span>&#x27;~/components/Logo.vue&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  components: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Logo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//چرخهٔ زندگی</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  created() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    console.log(<span style="color:#a31515">&#x27;created, route=&#x27;</span>, <span style="color:#0000ff">this</span>.$route)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span>script<span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p>از آنجایی که این صفحه، صفحه اصلی است، هنگام راه‌اندازی برنامه توسط سرور ارائه می‌شود. صفحه روی سرور نیز یک چرخه عمر دارد که با چرخه عمر یک صفحه استاندارد [<bdi dir="ltr" class="odt-ltr-term">Vue</bdi>] یکسان است، به جز توابع [<bdi dir="ltr" class="odt-ltr-term">beforeMount, monted</bdi>] که در سمت سرور وجود ندارند. تابع [<bdi dir="ltr" class="odt-ltr-term">created</bdi>] اجرا می‌شود که این موضوع را اولین ورودی لاگ توضیح می‌دهد. ضمناً، این بدان معناست که سرور قادر به اجرای اسکریپت‌های جاوااسکریپت است. در این مورد، و به طور کلی، این سرور یک سرور [<bdi dir="ltr" class="odt-ltr-term">node.js</bdi>] است. پس از ایجاد صفحه در سرور، آن به مرورگر ارسال می‌شود و در آنجا دوباره چرخهٔ عمر را طی می‌کند. تابع [<bdi dir="ltr" class="odt-ltr-term">created</bdi>] برای بار دوم اجرا می‌شود که منجر به ثبت دومین ورودی در لاگ می‌شود.</p>
+<p>معماری یک برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ممکن است به شکل زیر باشد:</p>
+<p><img src="images/10000000000007BF00000349AB87D1B1.png" width="595" height="252" style="width:15.739cm;height:6.669cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007BF00000349AB87D1B1.png" /></p>
+<ul>
+  <li>[1]: مرورگری که پس از بارگذاری برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] در آن میزبانی می‌کند. این همان چیزی است که به آن کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] گفته می‌شود؛
+  </li>
+  <li>[3]: سروری که در ابتدا میزبان برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] است. این فایل هنگام راه‌اندازی برنامه و هر بار که کاربر صفحه جاری مرورگر را تازه می‌کند یا دستی یک <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را از برنامه وارد می‌کند، در مرورگر [1] بارگذاری می‌شود. تفاوت در عملکرد نسبت به یک برنامه <bdi dir="ltr" class="odt-ltr-term">Vue</bdi> سنتی در همینجاست. در مورد مورد دوم، پس از بارگذاری در مرورگر، سرور دیگر هرگز فراخوانی نمی‌شد. تفاوت مهم دیگری که تاکنون نتوانسته‌ایم مشاهده کنیم این است که سرور یک برنامه <bdi dir="ltr" class="odt-ltr-term">Vue</bdi> یک سرور ایستا است و قادر به تفسیر صفحات [.vue] نیست، در حالی که سرور یک برنامه <bdi dir="ltr" class="odt-ltr-term">Nuxt</bdi> از نوع [<bdi dir="ltr" class="odt-ltr-term">universal</bdi>] یک سرور جاوا اسکریپت است. پیش از ارسال یک صفحه به مرورگر، سرور می‌تواند اسکریپت‌ها را اجرا کند و برای مثال، داده‌ها را از سرور [2] بازیابی نماید؛
+  </li>
+  <li>[2]: سروری است که داده‌ها را یا به کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] [1]، یا به سرور [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] [3] ارائه می‌دهد؛
+  </li>
+</ul>
+
+<p>در نمودار بالا، سه زیرسامانهٔ کلاینت/سرور قابل تشخیص هستند:</p>
+<ul>
+  <li>[1, 3]: میزبان برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] است. [3] آن را هنگام راه‌اندازی برنامه، همراه با صفحه اصلی، و هر زمان که کاربر به‌صورت دستی یک صفحه را درخواست کند، فراهم می‌کند. [1] میزبان استبرنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] که از [3] دریافت می‌شود، سپس در حالت [<bdi dir="ltr" class="odt-ltr-term">SAP</bdi>] عمل می‌کند تا زمانی که صفحات به صورت دستی از [3] درخواست شوند؛
+  </li>
+  <li>[1, 2]: در حالت [<bdi dir="ltr" class="odt-ltr-term">SAP</bdi>]، کلاینت [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] داده‌های خارجی را از یک یا چند سرور بازیابی می‌کند؛
+  </li>
+  <li>[3, 2]: هنگام تولید صفحه‌ای که کاربر درخواست کرده است، سرور [3] ممکن است داده‌های خارجی را نیز از یک یا چند سرور بازیابی کند؛
+  </li>
+</ul>
+
+<p>بنابراین، سرور [3] است که یک برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] را از یک برنامه [vue] متمایز می‌کند. این سرور هر بار که کاربر به‌صورت دستی یک صفحه را درخواست می‌کند، فراخوانی می‌شود. این سرور همان صفحات [.vue] را مانند کلاینت‌های [vue] و [1] پردازش می‌کند. این یک سرور جاوااسکریپت است که قادر به اجرای اسکریپت‌های موجود در صفحه می‌باشد. این می‌تواند، برای مثال، نحوه تولید صفحه اصلی را با استفاده از داده‌های خارجی تغییر دهد: در حالی که یک برنامه [vue] لزوماً این داده‌ها را از کلاینت [1] دریافت می‌کند، در اینجا این داده‌ها می‌توانند توسط سرور [3] قبل از ارسال صفحه به کلاینت، به دست آیند. بدین ترتیب صفحه اصلی معنادار شده و می‌تواند به بهبود <bdi dir="ltr" class="odt-ltr-term">SEO</bdi> برنامه کمک کند.</p>
+<p><strong>توجه</strong>: در حالت توسعه، سه موجودیت [1, 2, 3] اغلب روی یک ماشین قرار دارند. این وضعیت در تمام مثال‌های ما نیز صادق است.</p>
+<h2 id="39">3.9. <span style="color: #4f81bd">انتقال کد منبع برنامه به یک پوشهٔ جداگانه</span></h2>
+<p>ما بعداً برنامه‌های مختلف [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] را در همان پوشه [dvp] ایجاد خواهیم کرد. این به آن دلیل است که پوشه وابستگی‌های [<bdi dir="ltr" class="odt-ltr-term">node</bdi>_modules] که برای هر پروژه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] ایجاد می‌شود، می‌تواند حجمی در حدود چند صد مگابایت داشته باشد. ما پوشه‌های مختلف [<bdi dir="ltr" class="odt-ltr-term">nuxt-00, nuxt-01</bdi>, ...] را در داخل پوشه [dvp] ایجاد خواهیم کرد تا کد منبع مثال‌هایی را که قرار است آزمایش شوند، در خود جای دهند. سپس از فایل پیکربندی [<bdi dir="ltr" class="odt-ltr-term">nuxt-config.js</bdi>] برای مشخص کردن محل کد منبع پروژه [dvp] استفاده خواهیم کرد، که در این آموزش تنها پروژه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] باقی خواهد ماند.</p>
+<p>ما کد منبع برنامه‌ای را که در ابتدا توسط دستور [<bdi dir="ltr" class="odt-ltr-term">yarn create nuxt-app</bdi>] تولید شده است، به پوشه‌ای به نام [<bdi dir="ltr" class="odt-ltr-term">nuxt-00</bdi>] منتقل می‌کنیم:</p>
+<p><img src="images/1000000000000472000003BE4895B017.png" width="455" height="383" style="width:12.04cm;height:10.141cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000472000003BE4895B017.png" /></p>
+<ul>
+  <li>در [2]، ما پوشه‌های [<bdi dir="ltr" class="odt-ltr-term">components, layouts, pages</bdi>] را به پوشه‌ای به نام [<bdi dir="ltr" class="odt-ltr-term">nuxt-00</bdi>] منتقل کرده‌ایم؛
+  </li>
+  <li>در [3]، باید فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] را اصلاح کنیم؛
+  </li>
+</ul>
+
+<p>ما فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] را به شرح زیر اصلاح می‌کنیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  mode: </span>&#x27;universal&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Headers of the page</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Build configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  build: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     ** You can extend webpack config here</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    extend(config, ctx) {}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// پوشه کد منبع</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  srcDir: <span style="color:#a31515">&#x27;nuxt-00&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// روتر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//ریشهٔ برنامه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    base: </span>&#x27;/nuxt-00/&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  server: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// پورت سرویس، به‌طور پیش‌فرض 3000</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    port: 81,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// آدرس‌های شبکهٔ گوش‌داده‌شده، پیش‌فرض localhost: 127.0.0.1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//0.0.0.0 = تمام آدرس‌های شبکه روی دستگاه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    host: <span style="color:#a31515">&#x27;0.0.0.0&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>این فایل در دو مکان اصلاح شده است:</p>
+<ul>
+  <li>خط ۱۷: مشخص می‌کنیم که کد منبع پروژه [dvp] در پوشه [<bdi dir="ltr" class="odt-ltr-term">nuxt-00</bdi>] قرار دارد؛
+  </li>
+  <li>خط ۲۱: مشخص شده است که ریشهٔ برنامهٔ <bdi dir="ltr" class="odt-ltr-term">URL</bdi> اکنون [/<bdi dir="ltr" class="odt-ltr-term">nuxt-00/</bdi>] است. این تغییر اجباری نبود. ما می‌توانستیم این ویژگی را حذف کنیم، که در این صورت ریشه <bdi dir="ltr" class="odt-ltr-term">URL</bdi>، [/] می‌شد. در اینجا، این موضوع به ما کمک می‌کند تا به یاد داشته باشیم که کد منبع در حال اجرا، متعلق به پوشه [<bdi dir="ltr" class="odt-ltr-term">nuxt-00</bdi>] است؛
+  </li>
+</ul>
+
+<p>پس از انجام این کار، پروژه [dvp] مانند قبل اجرا می‌شود:</p>
+<p><img src="images/10000000000004F6000002E2FA7C784D.png" width="572" height="332" style="width:15.122cm;height:8.789cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004F6000002E2FA7C784D.png" /></p>
+<p><span id="nuxt00deploiement" name="nuxt00deploiement" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc641993669820992" name="refheadingtoc641993669820992" class="odt-bookmark-anchor"></span></p>
+<h2 id="310-nuxt-00">3.10. <span style="color: #4f81bd">استقرار برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt-00</bdi>]</span></h2>
+<p>ما قصد داریم برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt-00</bdi>] را در محیطی غیر از محیط یکپارچه <bdi dir="ltr" class="odt-ltr-term">VSCode</bdi> اجرا کنیم.</p>
+<p>ابتدا، برنامه را کامپایل می‌کنیم:</p>
+<p><img src="images/1000000000000541000001DEF6E54525.png" width="605" height="215" style="width:16.013cm;height:5.69cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000541000001DEF6E54525.png" /></p>
+<ul>
+  <li>به [3]، نتیجه کامپایل سمت کلاینت. این توسط مرورگر اجرا خواهد شد؛
+  </li>
+  <li>به [4]، نتیجهٔ کامپایل سمت سرور. این توسط سرور [<bdi dir="ltr" class="odt-ltr-term">node.js</bdi>] اجرا خواهد شد؛
+  </li>
+</ul>
+
+<p>نتیجهٔ کامپایل در پوشهٔ [.<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] قرار می‌گیرد:</p>
+<p><img src="images/1000000000000512000002AB357FA659.png" width="584" height="307" style="width:15.452cm;height:8.132cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000512000002AB357FA659.png" /></p>
+<p>ما پوشه‌های [.<bdi dir="ltr" class="odt-ltr-term">nuxt, node</bdi>_modules] و فایل‌های [<bdi dir="ltr" class="odt-ltr-term">package.json, nuxt.config.js</bdi>] را به یک پوشهٔ جداگانه کپی می‌کنیم:</p>
+<p><img src="images/100000000000014100000147C63A43BC.png" width="129" height="131" style="width:3.403cm;height:3.463cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014100000147C63A43BC.png" /></p>
+<p>فایل [<bdi dir="ltr" class="odt-ltr-term">package.json</bdi>] به صورت زیر ساده‌سازی شده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;scripts&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;start&quot;</span><span style="color:#000000">: </span>&quot;nuxt start&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>فقط اسکریپت [<bdi dir="ltr" class="odt-ltr-term">start</bdi>] حفظ می‌شود، زیرا امکان اجرای نسخه کامپایل‌شده پروژه را فراهم می‌کند؛
+  </li>
+</ul>
+
+<p>فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] به صورت زیر ساده‌سازی شده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// روتر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ریشهٔ URL برنامه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    base: </span>&#x27;/nuxt-00/&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  server: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// پورت سرویس، به‌طور پیش‌فرض 3000</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    port: 81,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// آدرس‌های شبکه‌ای که گوش داده می‌شوند، پیش‌فرض localhost: 127.0.0.1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// 0.0.0.0 = تمام آدرس‌های شبکه روی دستگاه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    host: <span style="color:#a31515">&#x27;0.0.0.0&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۵: پایه <bdi dir="ltr" class="odt-ltr-term">URL</bdi> برای برنامه کامپایل‌شده تنظیم می‌شود؛
+  </li>
+  <li>خطوط ۸–۱۴: پورت سرویس و آدرس‌های شبکه‌ای که باید روی آن‌ها گوش فرا داده شود، تعریف شده‌اند؛
+  </li>
+</ul>
+
+<p>پس از انجام این کار، یک ترمینال <bdi dir="ltr" class="odt-ltr-term">Laragon</bdi> را باز کرده و به پوشه‌ای که حاوی نسخه کامپایل‌شده پروژه است، بروید. شما می‌توانید هر نوع ترمینالی را باز کنید، اما فایل اجرایی [npm] باید در دایرکتوری ترمینال باشد. این مورد برای ترمینال <bdi dir="ltr" class="odt-ltr-term">Laragon</bdi> صدق می‌کند.</p>
+<p>پس از انجام این کار، دستور [<bdi dir="ltr" class="odt-ltr-term">npm run start</bdi>] را تایپ کنید:</p>
+<p><img src="images/10000000000005380000035D5ABF0D4A.png" width="668" height="430" style="width:17.671cm;height:11.389cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005380000035D5ABF0D4A.png" /></p>
+<p>در [3] می‌بینیم که یک سرور راه‌اندازی شده و در حال گوش دادن به <bdi dir="ltr" class="odt-ltr-term">URL</bdi> [<bdi dir="ltr" class="odt-ltr-term">http://192.168.1.128:81/nuxt-00/</bdi>] است. حالا با استفاده از یک مرورگر در [4] این <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را درخواست کنیم. دقیقاً همان نتیجهٔ قبلی را دریافت می‌کنیم. در سمت سرور، لاگ‌ها نوشته شده‌اند. این همان لاگی است که در متدِ صفحه‌ای که توسط سرور اجرا شد، وجود دارد.</p>
+<p><img src="images/100000000000052C00000273F1C84847.png" width="662" height="314" style="width:17.521cm;height:8.303cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000052C00000273F1C84847.png" /></p>
+<p>در سمت مرورگر [6]، ما همچنین لاگ مربوط به متد [<bdi dir="ltr" class="odt-ltr-term">created</bdi>] را در صفحه [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] پیدا می‌کنیم، اما این بار توسط کلاینت اجرا شده است.</p>
+<h2 id="311">3.11. <span style="color: #4f81bd">راه‌اندازی یک سرور امن</span></h2>
+<p>در بالا، <bdi dir="ltr" class="odt-ltr-term">URL</bdi> برنامه، [<bdi dir="ltr" class="odt-ltr-term">http://192.168.1.128/nuxt-00/</bdi>] است. ما می‌خواهیم که [<bdi dir="ltr" class="odt-ltr-term">https://192.168.1.128/nuxt-00/</bdi>] باشد. بنابراین باید یک سرور امن راه‌اندازی کنیم. ما به شما نشان خواهیم داد چگونه این کار را انجام دهید.</p>
+<p><strong>توجه</strong>: این روش از مقاله [<bdi dir="ltr" class="odt-ltr-term">https://stackoverflow.com/questions/56966137/how-to-run-nuxt-npm-run-dev-with-https-in-localhost</bdi>] گرفته شده است.</p>
+<p>ابتدا، ما با استفاده از [<bdi dir="ltr" class="odt-ltr-term">openssl</bdi>] یک کلید خصوصی و یک کلید عمومی ایجاد می‌کنیم. [<bdi dir="ltr" class="odt-ltr-term">openssl</bdi>] معمولاً همزمان با سرور <bdi dir="ltr" class="odt-ltr-term">Laragon</bdi> نصب می‌شود. در نتیجه، این فرمان در هر ترمینال <bdi dir="ltr" class="odt-ltr-term">Laragon</bdi> در دسترس است. پس بیایید یک ترمینال <bdi dir="ltr" class="odt-ltr-term">Laragon</bdi> را باز کرده و به پوشه‌ای که حاوی برنامه استقرار یافته است، برویم:</p>
+<p><img src="images/10000000000004BA00000231EE0EB21E.png" width="605" height="280" style="width:16.013cm;height:7.421cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004BA00000231EE0EB21E.png" /></p>
+<p><img src="images/100000000000051800000197835C3FDB.png" width="652" height="204" style="width:17.253cm;height:5.39cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000051800000197835C3FDB.png" /></p>
+<ul>
+  <li>در [2]، دستور [<bdi dir="ltr" class="odt-ltr-term">openssl genrsa</bdi> 2048 &gt; <bdi dir="ltr" class="odt-ltr-term">server.key</bdi>] را تایپ کنید؛
+  </li>
+  <li>در [3]، فایلی با نام [<bdi dir="ltr" class="odt-ltr-term">server.key</bdi>] ایجاد می‌شود؛
+  </li>
+  <li>در [4]، دستور [<bdi dir="ltr" class="odt-ltr-term">openssl req -new -x509 -nodes -sha256 -days</bdi> 365 -<bdi dir="ltr" class="odt-ltr-term">key server.key -out server.crt</bdi>] را وارد کنید؛
+  </li>
+  <li>در [5]، فایلی به نام [<bdi dir="ltr" class="odt-ltr-term">server.crt</bdi>] ایجاد می‌شود؛
+  </li>
+</ul>
+
+<p>این دو فایل یک گواهی خودامضا را تشکیل می‌دهند. اکثر مرورگرها تنها پس از تأیید کاربر درخواست‌کننده صفحه، آن‌ها را می‌پذیرند.</p>
+<p>اکنون باید از فایل‌های [<bdi dir="ltr" class="odt-ltr-term">server.key, server.crt</bdi>] توسط وب‌اپلیکیشن استفاده شود. برای این کار، فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] باید به شرح زیر اصلاح شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> path </span>from<span style="color:#000000"> </span><span style="color:#a31515">&#x27;path&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> fs </span>from<span style="color:#000000"> </span><span style="color:#a31515">&#x27;fs&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// روتر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ریشهٔ URL برنامه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    base: </span>&#x27;/nuxt-00/&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  server: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// پورت سرویس، به‌طور پیش‌فرض 3000</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    port: 81,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// آدرس‌های شبکه‌ای که گوش داده می‌شوند، پیش‌فرض localhost: 127.0.0.1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// 0.0.0.0 = تمام آدرس‌های شبکه روی دستگاه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    host: <span style="color:#a31515">&#x27;0.0.0.0&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// گواهی خودامضا</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    https: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      key: fs.readFileSync(path.resolve(__dirname, <span style="color:#a31515">&#x27;server.key&#x27;</span>)),</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      cert: fs.readFileSync(path.resolve(__dirname, <span style="color:#a31515">&#x27;server.crt&#x27;</span>))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>خطوط ۱۸–۲۱ پروتکل [<bdi dir="ltr" class="odt-ltr-term">https</bdi>] را پیاده‌سازی می‌کنند.</p>
+<p>اکنون بیایید برنامه را دوباره اجرا کنیم:</p>
+<p><img src="images/100000000000053B000002FE950936A1.png" width="669" height="383" style="width:17.709cm;height:10.132cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000053B000002FE950936A1.png" /></p>
+<h2 id="312">3.12. <span style="color: #4f81bd">پایان مثال اول</span></h2>
+<p>مثال اول اکنون کامل شده است. این مثال چیزهای زیادی در مورد مفاهیم [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] به ما آموخته است. اکنون مثال‌های بیشتری را توسعه خواهیم داد که آن‌ها را در پوشه‌های [<bdi dir="ltr" class="odt-ltr-term">nuxt-01, nuxt-02</bdi>, ...] قرار می‌دهیم. از آنجا که این مثال‌ها از یک فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] متفاوت استفاده می‌کنند، فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] مورد استفاده برای اجرای آن‌ها را در هر یک از این پوشه‌ها ذخیره خواهیم کرد:</p>
+<p><img src="images/1000000000000119000000EDFBC7D7D9.png" width="113" height="95" style="width:2.979cm;height:2.512cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000119000000EDFBC7D7D9.png" /></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش دوره, نوشته شده توسط <strong>سرگئه تاه</strong>, تحت شرایط مجوز Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</em> در دسترس عموم قرار گرفته است.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

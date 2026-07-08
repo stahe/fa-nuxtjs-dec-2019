@@ -1,0 +1,1389 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="معرفی چارچوب NUXT.JS از طریق مثال">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-nuxtjs-dec-2019/mthl-nuxt-05-f-pydry-dhkhyrhszy-b-stfdh-z-khwkhy-jlsh.html">
+      
+      
+        <link rel="prev" href="mthl-nuxt-04-f-ykh-jlsh-khlyntsrwr.html">
+      
+      
+        <link rel="next" href="mthl-nuxt-06-tzryq-dr-zmynh-ykh-mdyr-jlsh.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>8. مثال [nuxt-05]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه - معرفی چارچوب NUXT.JS از طریق مثال</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "معرفی چارچوب NUXT.JS از طریق مثال";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-nuxt-05" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="معرفی چارچوب NUXT.JS از طریق مثال" class="md-header__button md-logo" aria-label="معرفی چارچوب NUXT.JS از طریق مثال" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            معرفی چارچوب NUXT.JS از طریق مثال
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. مثال [nuxt-05]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="به حالت روشن بروید"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="به حالت روشن بروید" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-nuxtjs-dec-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="معرفی چارچوب NUXT.JS از طریق مثال" class="md-nav__button md-logo" aria-label="معرفی چارچوب NUXT.JS از طریق مثال" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    معرفی چارچوب NUXT.JS از طریق مثال
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-nuxtjs-dec-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmhy-br-chrchwb-nuxtjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. مقدمه‌ای بر چارچوب NUXT.JS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="my-khry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. محیط کاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ykh-brnmh-wl-nuxtjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. یک برنامهٔ اول [nuxt.js]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-01-msyryby-w-nwbry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. مثال [nuxt-01]: مسیریابی و ناوبری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-02-ft-srwr-w-khlynt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. مثال [nuxt-02]: صفحات سرور و کلاینت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-03-nuxtserverinit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. مثال [nuxt-03]: nuxtServerInit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-04-f-ykh-jlsh-khlyntsrwr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. مثال [nuxt-04]: حفظ یک جلسهٔ کلاینت/سرور
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. مثال [nuxt-05]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="mthl-nuxt-05-f-pydry-dhkhyrhszy-b-stfdh-z-khwkhy-jlsh.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. مثال [nuxt-05]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Présentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-nuxtconfigjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. فایل پیکربندی [nuxt.config.js]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. اصل پایداری ذخیره‌سازی
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. ابتدایی‌سازی ذخیره‌گاه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5. افزایش شمارنده فروشگاه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-nuxt-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6. اجرای مثال [nuxt-05]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-06-tzryq-dr-zmynh-ykh-mdyr-jlsh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. مثال [nuxt-06]: تزریق در زمینهٔ یک مدیر جلسه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-07-zmynhhy-khlynt-w-srwr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. مثال [nuxt-07]: زمینه‌های کلاینت و سرور
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-08-myny-msyryby.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. مثال [nuxt-08]: میانی مسیریابی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-09-khntrl-nwbry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. مثال [nuxt-09]: کنترل ناوبری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-10-asyncdata-w-brgdhry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. مثال [nuxt-10]: asyncData و بارگذاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-11-sfrshyszy-twyr-brgdhry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. مثال [nuxt-11]: سفارشی‌سازی تصویر بارگذاری
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-12-http-drkhwsth-r-b-stfdh-z-axios-rsl-mykhnd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. مثال [nuxt-12]: HTTP درخواست‌ها را با استفاده از axios ارسال می‌کند
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-13-brrsy-nwbry-nuxt-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. مثال [nuxt-13]: بررسی ناوبری [nuxt-12]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mthl-nuxt-20-ntql-mthl-vuejs-22.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. مثال [nuxt-20]: انتقال مثال [vuejs-22]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="8-nuxt-05">8. <span style="color: #365f91">مثال [<bdi dir="ltr" class="odt-ltr-term">nuxt-05</bdi>]: حفظ پایداری ذخیره‌سازی با استفاده از کوکی جلسه</span></h1>
+<p><strong>هدف</strong>: ما می‌خواهیم مخزن [<bdi dir="ltr" class="odt-ltr-term">Vuex</bdi>] با هر درخواست به سرور ریست نشود. برای دستیابی به این هدف، از یک کوکی جلسه استفاده خواهیم کرد:</p>
+<ul>
+  <li>ذخیره‌گاه توسط سرور مقداردهی اولیه شده و در یک کوکی جلسه قرار داده می‌شود؛
+  </li>
+  <li>مرورگر کلاینت این کوکی جلسه را دریافت کرده و به طور خودکار آن را با هر درخواست جدید به سرور ارسال می‌کند؛
+  </li>
+  <li>سپس سرور قادر خواهد بود این کوکی جلسه را بازیابی کرده و با ذخیره‌ای که در آن قرار دارد کار کند – ذخیره‌ای که توسط کلاینت به‌روزرسانی شده است؛
+  </li>
+</ul>
+
+<h2 id="81-presentation">8.1. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">Présentation</bdi></span></h2>
+<p>پروژه [<bdi dir="ltr" class="odt-ltr-term">nuxt-05</bdi>] در ابتدا با کلون کردن پروژه [<bdi dir="ltr" class="odt-ltr-term">nuxt-04</bdi>] ایجاد می‌شود:</p>
+<p><img src="images/100000000000014D00000194D2B72658.png" width="133" height="161" style="width:3.53cm;height:4.27cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014D00000194D2B72658.png" /></p>
+<p>مشاهده خواهیم کرد که تنها فایل [<bdi dir="ltr" class="odt-ltr-term">store / index.js</bdi>] تغییر خواهد کرد.</p>
+<p>برای استفاده از کوکی‌ها با [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>]، ما از ماژول [<bdi dir="ltr" class="odt-ltr-term">cookie-universal-nuxt</bdi>] استفاده خواهیم کرد که آن را در کنار [<bdi dir="ltr" class="odt-ltr-term">yarn</bdi>] در یک ترمینال <bdi dir="ltr" class="odt-ltr-term">VSCode</bdi> نصب می‌کنیم:</p>
+<p><img src="images/10000000000004C800000124EE164342.png" width="612" height="146" style="width:16.193cm;height:3.859cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004C800000124EE164342.png" /></p>
+<ul>
+  <li>در [4]، دستور [<bdi dir="ltr" class="odt-ltr-term">yarn add cookie-universal-nuxt</bdi>] را وارد کنید؛
+  </li>
+</ul>
+
+<p>بدین ترتیب یک ماژول جدید به فایل [<bdi dir="ltr" class="odt-ltr-term">package.json</bdi>] در پروژه [dvp] اضافه می‌شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">},</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span>&quot;dependencies&quot;<span style="color:#000000">: {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;@nuxtjs/axios&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^5.3.6&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;bootstrap&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^4.1.3&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;bootstrap-vue&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^2.0.0&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>&quot;cookie-universal-nuxt&quot;<span style="color:#000000">: </span><span style="color:#a31515">&quot;^2.0.19&quot;</span><span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#2e75b6">&quot;nuxt&quot;</span><span style="color:#000000">: </span>&quot;^2.0.0&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">},</span></span>
+</code></pre></div>
+
+<h2 id="82-nuxtconfigjs">8.2. <span style="color: #4f81bd">فایل پیکربندی [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>]</span></h2>
+<p>برای اینکه [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] بتواند از کوکی‌های [<bdi dir="ltr" class="odt-ltr-term">cookie-universal-nuxt</bdi>] استفاده کند، این ماژول باید در فایل پیکربندی [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] اعلام شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  modules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// مستندات: https://bootstrap-vue.js.org</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;bootstrap-vue/nuxt&#x27;,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://axios.nuxtjs.org/usage</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/axios&#x27;,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// https://www.npmjs.com/package/cookie-universal-nuxt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;cookie-universal-nuxt&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+</code></pre></div>
+
+<p><span style="color: #008000"> </span></p>
+<ul>
+  <li>در خط ۱۲، ماژول [<bdi dir="ltr" class="odt-ltr-term">cookie-universal-nuxt</bdi>] به جدول ماژول [6] در [<bdi dir="ltr" class="odt-ltr-term">nuxt</bdi>] اضافه می‌شود؛
+  </li>
+</ul>
+
+<p>فایل نهایی [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">export<span style="color:#000000"> </span>default<span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  mode: </span>&#x27;universal&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Headers of the page</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  head: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    title: </span>&#x27;Introduction à [nuxt.js]&#x27;<span style="color:#000000">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    meta: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      { charset: <span style="color:#a31515">&#x27;utf-8&#x27;</span> },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      { name: </span>&#x27;viewport&#x27;<span style="color:#000000">, content: </span>&#x27;width=device-width, initial-scale=1&#x27;<span style="color:#000000"> },</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        hid: <span style="color:#a31515">&#x27;description&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        name: <span style="color:#a31515">&#x27;description&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        content: </span>&#x27;ssr routing loading asyncdata middleware plugins store&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    link: [{ rel: <span style="color:#a31515">&#x27;icon&#x27;</span>, type: <span style="color:#a31515">&#x27;image/x-icon&#x27;</span>, href: <span style="color:#a31515">&#x27;/favicon.ico&#x27;</span> }]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Customize the progress-bar color</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  loading: { color: &#x27;#fff&#x27; },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Global CSS</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  css: [],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Plugins to load before mounting the App</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  plugins: [],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js dev-modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  buildModules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// مستندات: https://github.com/nuxt-community/eslint-module</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/eslint-module&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Nuxt.js modules</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  modules: [</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://bootstrap-vue.js.org</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;bootstrap-vue/nuxt&#x27;,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Doc: https://axios.nuxtjs.org/usage</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;@nuxtjs/axios&#x27;,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// https://www.npmjs.com/package/cookie-universal-nuxt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&#x27;cookie-universal-nuxt&#x27;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ],</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Axios module configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** See https://axios.nuxtjs.org/options</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  axios: {},</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ** Build configuration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  build: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">/*</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     ** You can extend webpack config here</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    extend(config, ctx) {}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// پوشه کد منبع</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  srcDir: <span style="color:#a31515">&#x27;nuxt-05&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// روتر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ریشهٔ برنامه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    base: </span>&#x27;/nuxt-05/&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// سرور</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  server: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// پورت سرویس، به‌طور پیش‌فرض 3000</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    port: 81,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// آدرس‌های شبکه‌ای که گوش داده می‌شوند، پیش‌فرض localhost: 127.0.0.1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// 0.0.0.0 = تمام آدرس‌های شبکه روی دستگاه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    host: </span>&#x27;localhost&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// محیط</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold">env</span>: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    maxAge: 60 * 5</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۷۹: کلید [env] به فایل اضافه شده است. این کلید یک کلمهٔ محفوظ است. عناصر اعلام‌شده در این شیء از طریق شیء [<bdi dir="ltr" class="odt-ltr-term">context.env</bdi>] در عناصر برنامه در دسترس هستند؛
+  </li>
+  <li>خط ۸۰: ویژگی [<bdi dir="ltr" class="odt-ltr-term">maxAge</bdi>] حداکثر عمر کوکی جلسه خواهد بود که از آخرین باری که کوکی اولیه شده است، اندازه‌گیری می‌شود. این مدت به ثانیه بیان می‌شود. در اینجا، عمر ۵ دقیقه تنظیم شده است؛
+  </li>
+</ul>
+
+<h2 id="83">8.3. <span style="color: #4f81bd">اصل پایداری ذخیره‌سازی</span></h2>
+<p>کوکی‌های مبادله شده بین کلاینت و سرور در هر دو طرف (کلاینت و سرور) در دسترس هستند:</p>
+<ul>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">context.app.</bdi>$<bdi dir="ltr" class="odt-ltr-term">cookies</bdi>] هر جا که شیء [<bdi dir="ltr" class="odt-ltr-term">context</bdi>] در دسترس باشد، یعنی تقریباً همه‌جا؛
+  </li>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">this.</bdi>$<bdi dir="ltr" class="odt-ltr-term">cookies</bdi>] در داخل یک نما؛
+  </li>
+</ul>
+
+<p>یک کوکی خاص با استفاده از عبارت [...$<bdi dir="ltr" class="odt-ltr-term">cookies.get</bdi>(‘nom_du_cookie’)] بازیابی می‌شود. مقدار یک کوکی با استفاده از عبارت [...$<bdi dir="ltr" class="odt-ltr-term">cookies.set</bdi>(‘nom_du_cookie’, <bdi dir="ltr" class="odt-ltr-term">valeur</bdi>_du_cookie)] تعیین می‌شود.</p>
+<p>اصل پشت کوکی ماندگاری فروشگاه به شرح زیر است:</p>
+<ul>
+  <li>هنگامی که سرور در تابع [<bdi dir="ltr" class="odt-ltr-term">nuxtServerInit</bdi>] فروشگاه را راه‌اندازی می‌کند، وضعیت فروشگاه در کوکی‌ای به نام «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» ذخیره خواهد شد؛
+  </li>
+  <li>کوکی «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» سپس بخشی از پاسخ سرور <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi> را تشکیل خواهد داد. ما می‌دانیم که یک مرورگر، کوکی‌هایی را که سرور برایش ارسال کرده است، به سرور بازمی‌گرداند. این کار را در هر درخواست جدیدی که به سرور ارسال می‌کند، انجام می‌دهد. همچنین می‌دانیم که سرور، <bdi dir="ltr" class="odt-ltr-term">store</bdi> را در داخل صفحه‌ای که برای کلاینت ارسال می‌کند، می‌فرستد؛
+  </li>
+  <li>در داخل مرورگر، برنامهٔ کلاینت، فروشگاه ارسال‌شده توسط سرور را بازیابی می‌کند و سپس وظایف خود را انجام می‌دهد. ما اطمینان حاصل خواهیم کرد که هر بار که فروشگاه را تغییر می‌دهد، وضعیت جدید آن در کوکی «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» که توسط مرورگر ذخیره شده است، ذخیره شود؛
+  </li>
+  <li>اگر کاربر یک فراخوانی به سرور را اجباری کند، مرورگر کلاینت به طور خودکار تمام کوکی‌هایی را که سرور قبلاً برای آن ارسال کرده است، از جمله کوکی با نام «<bdi dir="ltr" class="odt-ltr-term">session</bdi>»، مجدداً ارسال خواهد کرد؛
+  </li>
+  <li>هنگامی که به دنبال این درخواست، سرور دوباره مخزن را ریست می‌کند، کوکی «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» را بازیابی کرده و وضعیت مخزن را با مقدار آن اولیه می‌کند؛
+  </li>
+  <li>بنابراین، پیوستگی ذخیره‌گاه بین کلاینت و سرور برقرار خواهد بود؛
+  </li>
+</ul>
+
+<h2 id="84">8.4. <span style="color: #4f81bd">ابتدایی‌سازی ذخیره‌گاه</span></h2>
+<p>این ذخیره‌سازی در فایل [<bdi dir="ltr" class="odt-ltr-term">store / index.js</bdi>] پیاده‌سازی شده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">/* eslint-disable no-console */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">export</span> <span style="color:#0000ff">const</span> state = () =&gt; ({</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// شمارنده</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  counter: 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">})</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">export</span> <span style="color:#0000ff">const</span> mutations = {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// افزایش شمارنده به اندازه یک [inc]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  increment(state, inc) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    state.counter += inc</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  },</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// جایگزینی وضعیت</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  replace(state, newState) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> (<span style="color:#0000ff">const</span> attr <span style="color:#0000ff">in</span> newState) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      state[attr] = newState[attr]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">export</span> <span style="color:#0000ff">const</span> actions = {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">async</span> nuxtServerInit(store, context) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// چه کسی این کد را اجرا می‌کند؟</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    console.log(<span style="color:#a31515">&#x27;nuxtServerInit, client=&#x27;</span>, process.client, <span style="color:#a31515">&#x27;serveur=&#x27;</span>, process.server, <span style="color:#a31515">&#x27;env=&#x27;</span>, context.env)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// منتظر تکمیل یک وعده است</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">await</span> <span style="color:#0000ff">new</span> Promise(<span style="color:#0000ff">function</span>(resolve, reject) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// به طور معمول، در اینجا یک تابع ناهمزمان وجود داشت</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// ما آن را با یک وقفه یک ثانیه‌ای شبیه‌سازی می‌کنیم</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      setTimeout(() =&gt; {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// راه‌اندازی جلسه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        initStore(store, context)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">//موفقیت</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        resolve()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }, 1000)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">function</span> initStore(store, context) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//آیا در درخواست فعلی کوکی جلسه وجود دارد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> cookies = context.app.$cookies</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">const</span> session = cookies.get(<span style="color:#a31515">&#x27;session&#x27;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">if</span> (!session) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// هیچ جلسهٔ موجودی وجود ندارد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    console.log(</span>&quot;nuxtServerInit, initialisation d&#x27;une nouvelle session&quot;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ابتدایی‌سازی مخزن</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    store.commit(<span style="color:#a31515">&#x27;increment&#x27;</span>, 77)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  } <span style="color:#0000ff">else</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    console.log(</span>&quot;nuxtServerInit, reprise d&#x27;une session existante&quot;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// به‌روزرسانی مخزن با کوکی جلسه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    store.commit(<span style="color:#a31515">&#x27;replace&#x27;</span>, session.store)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// قرار دادن مخزن در کوکی جلسه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  cookies.set(<span style="color:#a31515">&#x27;session&#x27;</span>, { store: store.state }, { path: context.base, maxAge: context.env.maxAge })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// لاگ</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  console.log(<span style="color:#a31515">&#x27;initStore terminé, store=&#x27;</span>, store.state)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong>نظرات</strong></p>
+<ul>
+  <li>خطوط ۲–۵: مخزن از یک شمارنده تشکیل خواهد شد؛
+  </li>
+  <li>خطوط ۹–۱۱: این شمارنده می‌تواند افزایش یابد؛
+  </li>
+  <li>خطوط ۱۳–۱۷: وضعیت ذخیره‌گاه را می‌توان از یک وضعیت جدید اولیه کرد. این تابع برای نشان دادن یک روش ممکن برای اولیه کردن ذخیره‌گاه زمانی که به یک شمارنده محدود نیست، گنجانده شده است، همان‌طور که در اینجا نیز هست؛
+  </li>
+  <li>خطوط ۲۱–۳۵: تابع [<bdi dir="ltr" class="odt-ltr-term">nuxtServerInit</bdi>] تغییر نکرده است؛
+  </li>
+  <li>خط ۳۰: پس از اتمام تایم‌اوت یک ثانیه‌ای، حافظه با استفاده از تابع موجود در خطوط ۳۸–۵۶ مقداردهی اولیه می‌شود؛
+  </li>
+  <li>خطوط ۴۰–۴۱: ما با بازیابی کوکی با نام «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» شروع می‌کنیم:
+  </li>
+</ul>
+
+<ol>
+    <ol>
+      <li>وقتی برنامه برای اولین بار اجرا می‌شود و اولین درخواست به سرور ارسال می‌گردد، این کوکی <b>هنوز وجود ندارد</b>. سپس ایجاد شده (خط ۵۳) و به مرورگر کلاینت ارسال می‌شود؛
+      </li>
+      <li>در طول همان اجرای برنامه و برای درخواست‌های ۲، ۳ و ... که به سرور ارسال می‌شوند، این کوکی <b>وجود خواهد داشت </b>زیرا مرورگر کلاینت آن را با هر درخواست جدید به سرور بازمی‌فرستد؛
+      </li>
+      <li>در دومین اجرای برنامه و در اولین درخواست ارسال‌شده به سرور، این کوکی <b>ممکن است وجود داشته باشد</b>. این به آن دلیل است که در پایان مرحله ۱، کوکی با یک عمر مفید مشخص در مرورگر ذخیره شده بود. اگر این عمر مفید هنوز منقضی نشده باشد، کوکی با نام «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» با اولین درخواست ارسال‌شده به سرور ارسال خواهد شد.
+      </li>
+    </ol>
+</ol>
+
+<p>خلاصه اینکه، برای هر درخواست ارسال‌شده به سرور: اگر کوکی «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» از قبل در مرورگر کلاینت ذخیره شده باشد، سرور آن را دریافت خواهد کرد؛ در غیر این صورت، آن را دریافت نخواهد کرد.</p>
+<ul>
+  <li>خطوط ۴۲–۴۷: اگر سرور کوکی جلسه را دریافت نکند، در این صورت با خط ۴۶ فروشگاه راه‌اندازی می‌شود؛
+    <ul>
+      <li>سپس، در خط ۵۳، یک کوکی به نام «<bdi dir="ltr" class="odt-ltr-term">session</bdi>» ایجاد شده و در پاسخ سرور <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi> گنجانده می‌شود. مقدار این کوکی، شیء [{ <bdi dir="ltr" class="odt-ltr-term">store: store.state</bdi> }] است. بنابراین، این وضعیت فروشگاه است، نه خود فروشگاه، که در کوکی جلسه قرار می‌گیرد؛
+      </li>
+      <li>پارامتر سوم تابع [set] یک شیء گزینه‌ها است:
+        <ul>
+          <li>[<bdi dir="ltr" class="odt-ltr-term">path</bdi>] مشخص می‌کند که این کوکی باید به کدام <bdi dir="ltr" class="odt-ltr-term">URL</bdi> بازگردانده شود. [<bdi dir="ltr" class="odt-ltr-term">context.base</bdi>] پایه <bdi dir="ltr" class="odt-ltr-term">URL</bdi> برای برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt-05</bdi>] است. این در فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] تعریف شده است:
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// روتر</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  router: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">//ریشهٔ URL برنامه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    base: </span>&#x27;/nuxt-05/&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">},</span></span>
+</code></pre></div>
+
+<ol>
+    <ol>
+        <ul>
+          <li>[<bdi dir="ltr" class="odt-ltr-term">maxAge</bdi>] مدت‌زمان عمر کوکی را به ثانیه‌ها در مرورگر مشخص می‌کند. پس از گذشت این مدت، مرورگر دیگر آن را به سرور ارسال نمی‌کند. [<bdi dir="ltr" class="odt-ltr-term">context.env.maxAge</bdi>] مجدداً مقداری را که در فایل [<bdi dir="ltr" class="odt-ltr-term">nuxt.config.js</bdi>] ذخیره شده بازمی‌گرداند:
+          </li>
+        </ul>
+    </ol>
+</ol>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>// محیط
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>  env: {
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>    maxAge: 60 * 5
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>}
+</code></pre></div></td></tr></table></div>
+<p>[env] یک کلمه کلیدی رزرو شده در فایل پیکربندی است. در اینجا، عمر آن روی ۵ دقیقه تنظیم شده است. این مدت زمان از آخرین باری که مرورگر کوکی جلسه را دریافت کرده است، اندازه‌گیری می‌شود. پس از اتمام این مدت، کوکی دیگر به سرور ارسال نخواهد شد و سرور باید یک جلسه جدید را آغاز کند؛</p>
+<ul>
+  <li>خطوط ۴۸–۵۰: اگر سرور کوکی جلسه را دریافت کند، آنگاه وضعیت فروشگاه با استفاده از شی [<bdi dir="ltr" class="odt-ltr-term">store</bdi>] موجود در کوکی جلسه، مقداردهی اولیه می‌شود. به یاد داشته باشید که این شی شامل وضعیت ذخیره‌شده فروشگاه است؛
+    <ul>
+      <li>سپس، در خط ۵۳، کوکی جلسه در پاسخ ارسال‌شده به مرورگر کلاینت گنجانده می‌شود:
+        <ul>
+          <li>تابع [get] کوکی جلسه را از <b>درخواست دریافت‌شده </b>توسط سرور بازیابی می‌کند؛
+          </li>
+          <li>تابع [set] کوکی جلسه را در <b>پاسخ </b>سرور به مرورگر مشتری قرار می‌دهد؛
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="85">8.5. <span style="color: #4f81bd">افزایش شمارنده فروشگاه</span></h2>
+<p>شمارنده در صفحه [<bdi dir="ltr" class="odt-ltr-term">index.vue</bdi>] به شرح زیر افزایش می‌یابد:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// مدیریت رویداد</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  methods: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    incrementCounter() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      console.log(&#x27;incrementCounter&#x27;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       // شمارنده را ۱ واحد افزایش دهید</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      this.$store.commit(&#x27;increment&#x27;, 1)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       // تغییر مقدار نمایش داده شده</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      this.value = this.$store.state.counter</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       //ذخیره فروشگاه در کوکی جلسه</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      this.$cookies.set(&#x27;session&#x27;, { store: this.$store.state }, { path: this.$nuxt.context.base, maxAge: this.$nuxt.context.env.maxAge })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>در سمت کلاینت، هر زمان که فروشگاه تغییر می‌کند، باید در کوکی جلسه ذخیره شود. این به آن دلیل است که کاربر ممکن است در هر زمان به صورت دستی یک <bdi dir="ltr" class="odt-ltr-term">URL</bdi> را درخواست کند، و بنابراین ما باید بتوانیم یک فروشگاه به‌روز را به سرور ارسال کنیم. به همین دلیل، در خط ۱۰، پس از افزایش شمارنده مخزن، وضعیت آن را در کوکی جلسه ذخیره می‌کنیم:</p>
+<ul>
+  <li>کوکی‌ها در ویژگی [<bdi dir="ltr" class="odt-ltr-term">this.</bdi>$<bdi dir="ltr" class="odt-ltr-term">cookies</bdi>] در دسترس هستند؛
+  </li>
+  <li>وضعیت فروشگاه [<bdi dir="ltr" class="odt-ltr-term">this.</bdi>$<bdi dir="ltr" class="odt-ltr-term">store.state</bdi>] در کوکی مرتبط با کلید [<bdi dir="ltr" class="odt-ltr-term">store</bdi>] ذخیره می‌شود؛
+  </li>
+  <li>مسیر کوکی [<bdi dir="ltr" class="odt-ltr-term">context.base</bdi>] است. در یک ویو، زمینه در [<bdi dir="ltr" class="odt-ltr-term">this.</bdi>$<bdi dir="ltr" class="odt-ltr-term">nuxt.context</bdi>] در دسترس است؛
+  </li>
+  <li>مدت اعتبار کوکی [<bdi dir="ltr" class="odt-ltr-term">context.env.maxAge</bdi>] است، که در اینجا در خصوصیت [<bdi dir="ltr" class="odt-ltr-term">this.</bdi>$<bdi dir="ltr" class="odt-ltr-term">nuxt.context.env.maxAge</bdi>] موجود است؛
+  </li>
+</ul>
+
+<h2 id="86-nuxt-05">8.6. <span style="color: #4f81bd">اجرای مثال [<bdi dir="ltr" class="odt-ltr-term">nuxt-05</bdi>]</span></h2>
+<p>ما برنامه [<bdi dir="ltr" class="odt-ltr-term">nuxt-05</bdi>] را راه‌اندازی می‌کنیم:</p>
+<p><img src="images/10000000000004A4000000C393512E1D.png" width="594" height="98" style="width:15.722cm;height:2.581cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004A4000000C393512E1D.png" /></p>
+<p>تصاویر زیر از مرورگر کروم هستند. ما <bdi dir="ltr" class="odt-ltr-term">URL</bdi> [<bdi dir="ltr" class="odt-ltr-term">http://localhost:81/nuxt-05/</bdi>] را درخواست می‌کنیم. <strong>فراموش نکنید که</strong> / نهایی را بعد از /<bdi dir="ltr" class="odt-ltr-term">nuxt-05</bdi> اضافه کنید، در غیر این صورت نتایج مورد انتظار را نخواهید گرفت:</p>
+<p><img src="images/10000000000007EA000002AD420D8580.png" width="608" height="206" style="width:16.08cm;height:5.442cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007EA000002AD420D8580.png" /></p>
+<ul>
+  <li>در [4]، مقدار اولیه <bdi dir="ltr" class="odt-ltr-term">store</bdi> (77) را به دست آوردیم؛
+  </li>
+</ul>
+
+<p>بیایید لاگ‌های مرورگر را بررسی کنیم (<bdi dir="ltr" class="odt-ltr-term">F12</bdi>):</p>
+<p><img src="images/10000000000003A8000002BFF206F300.png" width="281" height="211" style="width:7.43cm;height:5.579cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003A8000002BFF206F300.png" /></p>
+<ul>
+  <li>در [5-6]، لاگ‌های سرور را مشاهده می‌کنیم؛
+  </li>
+  <li>در [7]، می‌توانیم ببینیم که سرور یک جلسه جدید را آغاز می‌کند. این بدان معناست که کوکی جلسه را دریافت نکرده است؛
+  </li>
+  <li>در [8]، شمارنده با مقدار 77 مقداردهی اولیه می‌شود؛
+  </li>
+  <li>در [9]، صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] هم روی سرور (9) و هم روی کلاینت (10) یکسان بودن مقدار شمارنده را نمایش می‌دهد؛
+  </li>
+</ul>
+
+<p>اکنون بیایید به کوکی‌های دریافت‌شده توسط مرورگر نگاهی بیندازیم:</p>
+<p><img src="images/100000000000071C0000026550FCE5E8.png" width="546" height="184" style="width:14.452cm;height:4.86cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000071C0000026550FCE5E8.png" /></p>
+<ul>
+  <li>در [1]، زبانه [<bdi dir="ltr" class="odt-ltr-term">Application</bdi>] را انتخاب کنید، سپس گزینه‌های [<bdi dir="ltr" class="odt-ltr-term">Cookies</bdi>] و [2] را. از میان تمام کوکی‌های مرورگر خود، کوکی متعلق به دامنه [<bdi dir="ltr" class="odt-ltr-term">http://localhost:81</bdi>] را انتخاب کنید؛
+  </li>
+  <li>در [4]، کوکی با نام «<bdi dir="ltr" class="odt-ltr-term">session</bdi>». اگر آن را ندارید، صفحه [<bdi dir="ltr" class="odt-ltr-term">F5</bdi>] را دوباره بارگذاری کنید: شاید دورهٔ عمر ۵ دقیقه‌ای آن منقضی شده باشد؛
+  </li>
+  <li>در [5]، مقدار کوکی. اگرچه به دلیل رمزگذاری کاراکترها { :، مقدار ۷۷ شمارنده قابل تشخیص است؛
+  </li>
+  <li>در [6]، بخش <bdi dir="ltr" class="odt-ltr-term">URL</bdi> کوکی: هر بار که این <bdi dir="ltr" class="odt-ltr-term">URL</bdi> درخواست شود، مرورگر کوکی را به سرور ارسال می‌کند؛
+  </li>
+  <li>در [7]، زمان انقضای کوکی. پس از گذشت این زمان، کوکی از مرورگر حذف خواهد شد؛
+  </li>
+</ul>
+
+<p>مطمئن شوید که این کوکی را دارید. اگر آن را ندارید، صفحه را دوباره بارگیری کنید (<bdi dir="ltr" class="odt-ltr-term">F5</bdi>). پس از اینکه صفحه با کوکی آن را دریافت کردید، دوباره صفحه را بارگیری کنید (<bdi dir="ltr" class="odt-ltr-term">F5</bdi>). سپس لاگ‌ها به شرح زیر خواهند بود:</p>
+<p><img src="images/10000000000003F5000002D011D4BFB8.png" width="304" height="216" style="width:8.042cm;height:5.72cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003F5000002D011D4BFB8.png" /></p>
+<p>این بار، در [3]، سرور با موفقیت کوکی جلسه را بازیابی کرده است. این کوکی توسط مرورگر کلاینت برای آن ارسال شده بود.</p>
+<p>اکنون، شمارنده را افزایش دهید، سپس گهگاه صفحه فعلی را دوباره بارگذاری کنید (<bdi dir="ltr" class="odt-ltr-term">F5</bdi>)، چه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] باشد یا [<bdi dir="ltr" class="odt-ltr-term">page1</bdi>]، شما باید متوجه شوید که شمارنده مانند مثال [<bdi dir="ltr" class="odt-ltr-term">nuxt-04</bdi>] به ۷۷ بازنمی‌گردد، بلکه مقداری را که قبل از بارگذاری مجدد صفحه در مرورگر کلاینت داشت، حفظ می‌کند:</p>
+<p><img src="images/10000000000007E2000002B5201B12CF.png" width="605" height="208" style="width:16.02cm;height:5.502cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007E2000002B5201B12CF.png" /></p>
+<p><img src="images/10000000000007F9000002B492061390.png" width="612" height="207" style="width:16.2cm;height:5.489cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007F9000002B492061390.png" /></p>
+<p>لاگ‌های مرورگر سپس به شرح زیر است:</p>
+<p><img src="images/1000000000000530000001B45ACF1350.png" width="664" height="218" style="width:17.572cm;height:5.77cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000530000001B45ACF1350.png" /></p>
+<p><strong>توجه</strong>: برای اهداف آزمایشی، ممکن است لازم باشد کوکی جلسه [5] را که در مرورگر ذخیره شده است، حذف کنید تا در درخواست بعدی به سرور، یک جلسه جدید که توسط سرور راه‌اندازی شده است، آغاز شود.</p>
+<p>در نهایت، بیایید به تأثیر تابع [<bdi dir="ltr" class="odt-ltr-term">incrementCounter</bdi>] بر صفحه [<bdi dir="ltr" class="odt-ltr-term">index</bdi>] بر کوکی جلسه ذخیره شده در مرورگر مشتری نگاهی بیندازیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content">// پردازش رویداد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  methods: {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    incrementCounter() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      console.log(<span style="color:#a31515">&#x27;incrementCounter&#x27;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// افزایش شمارنده به اندازه ۱</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">this</span>.$store.commit(<span style="color:#a31515">&#x27;increment&#x27;</span>, 1)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// تغییر مقدار نمایش داده شده</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">this</span>.value = <span style="color:#0000ff">this</span>.$store.state.counter</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">//ذخیره فروشگاه در کوکی جلسه</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">this</span>.$cookies.set(<span style="color:#a31515">&#x27;session&#x27;</span>, { store: <span style="color:#0000ff">this</span>.$store.state }, { path: <span style="color:#0000ff">this</span>.$nuxt.context.base, maxAge: <span style="color:#0000ff">this</span>.$nuxt.context.env.maxAge })</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۱۰: تغییر در شمارنده در کوکی جلسه منعکس می‌شود؛
+  </li>
+</ul>
+
+<p>بیایید این را بررسی کنیم. با سناریوی زیر شروع می‌کنیم:</p>
+<p><img src="images/10000000000007EF000005E5DA78BB73.png" width="609" height="453" style="width:16.12cm;height:11.98cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007EF000005E5DA78BB73.png" /></p>
+<ul>
+  <li>در [4]، شمارنده کوکی جلسه به درستی مقدار نمایش داده شده در [1] را منعکس می‌کند؛
+  </li>
+</ul>
+
+<p>اکنون یک بار شمارنده را افزایش می‌دهیم تا به [5] برسد. کوکی جلسه که [4] بود، به شرح زیر تغییر می‌کند:</p>
+<p><img src="images/10000000000007EC000005DCC967A8FF.png" width="609" height="450" style="width:16.103cm;height:11.912cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007EC000005DCC967A8FF.png" /></p>
+<ul>
+  <li>به [7]؛ شمارنده کوکی جلسه واقعاً به ۸۴ افزایش یافته است. برای مشاهده این، نما [8] را تازه کنید. برای انجام این کار، یک گزینه دیگر را از [<bdi dir="ltr" class="odt-ltr-term">Storage</bdi>] یا [9] انتخاب کنید، سپس دوباره گزینه [8] را انتخاب کنید. در این صورت، مقدار جدید کوکی جلسه باید ظاهر شود؛
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش دوره, نوشته شده توسط <strong>سرگئه تاه</strong>, تحت شرایط مجوز Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</em> در دسترس عموم قرار گرفته است.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
